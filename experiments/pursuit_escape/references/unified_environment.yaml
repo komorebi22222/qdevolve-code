@@ -1,0 +1,19 @@
+# One canonical game for both trained roles and every algorithm/evaluation phase.
+# User selected the former escaping rules on 2026-11-17.
+name: pursuit_escape
+n_pursuers: 2
+horizon: 220
+escape_mode: extraction
+world_size: 5.0
+radius: 0.1
+catch_radius: 0.3
+visibility: 1.2
+max_speed: 1.0
+runner_speed_scale: 1.0
+pursuer_speed_scale: 1.0
+extraction_radius: 0.45
+success_separation: 0.45
+hold_steps: 8
+gamma: 0.99
+shaping_scale: 0.05
+layout: 0

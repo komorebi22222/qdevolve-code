@@ -1,0 +1,16 @@
+# Pyquaticus itself should be installed from the sibling repository:
+#   pip install -e ../../../../../pyquaticus
+#
+# Use Python 3.10 for Pyquaticus. The upstream package declares
+# requires-python >=3.10,<3.11.
+numpy<2.0
+pettingzoo==1.25.0
+pygame==2.4.0
+gymnasium
+opencv-python-headless
+scipy
+shapely
+sympy
+matplotlib
+contextily==1.6.2
+pynput

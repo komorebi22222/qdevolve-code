@@ -1,0 +1,255 @@
+# Independent AdaptiveHQD replication. Keep evaluation seed 42 for a shared
+# training objective; vary only the search scheduler and parent-selection RNG.
+language: python
+diff_based_generation: true
+max_iterations: 100
+checkpoint_interval: 10
+max_solution_length: 60000
+
+llm:
+  api_base: http://127.0.0.1:8001/v1
+  models:
+  - name: gpt_oss
+    weight: 1.0
+  max_tokens: 16000
+  timeout: 600
+  api_key: local-vllm
+  reasoning_effort: low
+  temperature: 0.7
+
+search:
+  type: adaptive_hqd
+  num_context_programs: 5
+  database:
+    num_islands: 3
+    population_size: 40
+    archive_size: 100
+    exploration_ratio: 0.1
+    exploitation_ratio: 0.6
+    elite_selection_ratio: 0.1
+
+    behavior_descriptor_space: mctf_adaptive_hqd_v1
+    behavior_descriptor_names:
+    - team_forward_depth
+    - anchor_role_rotation
+    behavior_descriptor_bins: 3
+    behavior_descriptor_ranges:
+      team_forward_depth: [0.0, 1.0]
+      attack_commitment: [0.0, 1.0]
+      two_agent_attack_depth: [0.0, 1.0]
+      defensive_anchor_depth: [0.0, 1.0]
+      territorial_split_rate: [0.0, 1.0]
+      longitudinal_role_separation: [0.0, 1.0]
+      role_specialization: [0.0, 1.0]
+      anchor_role_rotation: [0.0, 1.0]
+      coordinated_attack_rate: [0.0, 1.0]
+      defensive_anchor_rate: [0.0, 1.0]
+      formation_spread: [0.0, 1.0]
+    behavior_descriptor_partition: pilot_quantile
+    behavior_descriptor_pilot_size: 36
+    behavior_descriptor_pilot_min_span_fraction: 0.05
+    behavior_descriptor_pilot_parent_mode: initial
+    behavior_descriptor_pilot_targets: []
+    behavior_descriptor_pilot_target_ranges: []
+    behavior_descriptor_pilot_seed_program_paths: []
+    exclude_pilot_from_search_budget: true
+    require_behavior_descriptors: true
+
+    adaptive_descriptor_candidates:
+    - team_forward_depth
+    - attack_commitment
+    - two_agent_attack_depth
+    - defensive_anchor_depth
+    - territorial_split_rate
+    - longitudinal_role_separation
+    - role_specialization
+    - anchor_role_rotation
+    - coordinated_attack_rate
+    - defensive_anchor_rate
+    - formation_spread
+    adaptive_descriptor_fallback:
+    - team_forward_depth
+    - anchor_role_rotation
+    adaptive_descriptor_families:
+      team_forward_depth: posture
+      attack_commitment: posture
+      two_agent_attack_depth: posture
+      defensive_anchor_depth: posture
+      territorial_split_rate: structure
+      longitudinal_role_separation: structure
+      role_specialization: structure
+      formation_spread: structure
+      anchor_role_rotation: role_dynamics
+      coordinated_attack_rate: coordination
+      defensive_anchor_rate: coordination
+    adaptive_descriptor_require_distinct_families: true
+    adaptive_descriptor_pilot_max_size: 60
+    adaptive_descriptor_pilot_batch_size: 12
+    adaptive_descriptor_min_middle_width: 0.08
+    adaptive_descriptor_min_robust_span: 0.15
+    adaptive_descriptor_min_unique_ratio: 0.50
+    adaptive_descriptor_max_dominant_fraction: 0.30
+    adaptive_descriptor_max_noise_to_width: 0.50
+    adaptive_descriptor_max_abs_correlation: 0.80
+    adaptive_descriptor_min_joint_cells: 7
+    adaptive_descriptor_quality_metrics:
+    - official_opponent_wins
+    - competition_capture_margin
+    adaptive_descriptor_retain_pilot_elites: true
+    adaptive_descriptor_start_refinement_when_covered: true
+    adaptive_pilot_context_size: 2
+
+    include_global_best_context: true
+    niche_neighbor_context_radius: 1
+    niche_neighbor_sample_size: 1
+    global_best_parent_ratio: 0.15
+    force_global_best_context: false
+    quality_objectives:
+    - official_opponent_wins
+    - worst_opponent_capture_margin
+    - competition_capture_margin
+    - competition_grab_margin
+    - competition_dense_tiebreak
+    hqd_exploration_min_iterations: 30
+    hqd_exploration_max_iterations: 50
+    hqd_exploration_target_coverage: 0.8
+    hqd_refinement_top_niches: 4
+    hqd_refinement_focus_ratio: 0.75
+    migration_interval: 10
+    migration_rate: 0.1
+    random_seed: 43
+
+prompt:
+  system_message: |
+    SETTING:
+    You are improving a competition-shaped policy for the Pyquaticus maritime
+    Capture-the-Flag environment.
+
+    TASK:
+    Implement and optimize:
+      class solution:
+          def compute_action(self, agent_id, full_obs_normalized, full_obs, global_state): ...
+
+    EVALUATION MODE:
+    - Your policy controls the blue team.
+    - The team size is 3: blue agents are agent_0, agent_1, agent_2.
+    - The seed program is the public mixed-role competition_easy policy:
+      attacker/defender/attacker, using Aquaticus Field Point (AFP) labels.
+    - Every candidate is evaluated against all four public PyQuaticus/MCTF
+      baselines: NoOp, mixed-role competition_easy, mixed-role
+      competition_medium, and heuristic_hard.
+    - With num_eval_episodes=1 and sample_size=4, one candidate plays exactly
+      4 games: every baseline once at seed 42.
+    - Keep the policy usable as a Pyquaticus/MCTF solution.py-style policy.
+
+    ACTION MODEL:
+    - Return one integer discrete action or an AFP label such as "SC", "CFX",
+      "PC", "CF", "PM", or "SM".
+    - AFP labels are accepted by Pyquaticus directly and are used by the seed.
+    - Pyquaticus discrete actions are 0..16: speed 1.0 headings
+      [180, 135, 90, 45, 0, -45, -90, -135], speed 0.5 with the same headings,
+      and 16 is no-op.
+
+    ENVIRONMENT RULES AND CONFIGURATION:
+    - This benchmark uses Pyquaticus rules, not the old VMAS CTF approximation.
+    - Field bounds are 160m x 80m.
+    - Blue/red flag homes and the scrimmage line use Pyquaticus auto positions.
+    - catch_radius is 10m; flag_keepout is 3m; flag_radius and agent_radius are 2m.
+    - tagging_cooldown is 60s, tag_on_oob is true, and dynamics is surveyor.
+    - max_score is 20 and max_time is 600s.
+
+    SCORING:
+    - Within each behavior niche, rank candidates lexicographically by official
+      opponent wins, worst-opponent capture margin, mean capture margin, mean
+      grab margin, then the dense tie-break.
+    - Captures and wins must be robust across the public opponent set.
+    - Dense signals only break otherwise close results.
+
+    ADAPTIVE HQD:
+    - During the pilot, follow the requested structural style and create genuine
+      differences in roles, coordination, switching, formation, or timing.
+    - Do not reduce diversity exploration to small numeric threshold changes.
+    - Keep every pilot candidate deterministic and competition-capable.
+    - After the pilot, the prompt supplies the selected descriptor niche. Target
+      that measured niche while preserving or improving robust game quality.
+    - Do not optimize a descriptor value at the expense of valid CTF behavior.
+
+    REQUIREMENTS:
+    - Keep the solution class and compute_action signature.
+    - Do not depend on files outside the submitted policy.
+    - Prefer deterministic logic and return a finite valid action every call.
+
+evaluator:
+  timeout: 600
+  max_retries: 3
+  cascade_evaluation: false
+
+evaluated_role: blue
+team_size: 3
+num_agents: 3
+n_opponents: 3
+num_eval_episodes: 1
+seed: 42
+action_space: discrete
+max_rollout_steps: null
+pass_unnormalized_global_state: true
+
+pyquaticus_config:
+  gps_env: false
+  env_bounds: [160.0, 80.0]
+  env_bounds_unit: m
+  blue_flag_home: auto
+  red_flag_home: auto
+  flag_homes_unit: m
+  scrimmage_coords: auto
+  scrimmage_coords_unit: m
+  agent_radius: 2.0
+  flag_radius: 2.0
+  flag_keepout: 3.0
+  catch_radius: 10.0
+  slip_radius: 10.0
+  n_circle_segments: 8
+  obstacles: null
+  dynamics: surveyor
+  oob_speed_frac: 0.5
+  tau: 0.1
+  sim_speedup_factor: 4
+  default_init: true
+  on_sides_init: true
+  max_score: 20
+  max_time: 600.0
+  tagging_cooldown: 60.0
+  tag_on_collision: false
+  tag_on_oob: true
+  normalize_obs: true
+  normalize_state: false
+  lidar_obs: false
+  render_agent_ids: true
+  render_saving: false
+  suppress_numpy_warnings: true
+
+opponent_strategy_pool:
+  enabled: true
+  strategy_key: strategy_profile
+  sample_size: 4
+  sample_all: false
+  sample_with_replacement: false
+  use_for_default_baseline: true
+  use_for_baseline_override: true
+  seed_offset: 0
+  strategies:
+  - name: official_noop
+    baseline: noop
+    action_space: discrete
+  - name: official_competition_easy
+    baseline: mixed
+    mode: competition_easy
+    action_space: afp
+  - name: official_competition_medium
+    baseline: mixed
+    mode: competition_medium
+    action_space: continuous
+  - name: official_heuristic_hard
+    baseline: heuristic
+    mode: hard
+    action_space: continuous

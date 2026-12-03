@@ -1,0 +1,6 @@
+[
+  {"name": "QDCoevolve", "selected": "../outputs/mctf/QDCoevolve/seed42/selected.json"},
+  {"name": "QDCoevolve_no_mpe", "selected": "../outputs/ablations/mctf/no_mpe/selected.json"},
+  {"name": "QDCoevolve_no_pilot", "selected": "../outputs/ablations/mctf/no_pilot/selected.json"},
+  {"name": "QDCoevolve_no_history", "selected": "../outputs/ablations/mctf/no_history/selected.json"}
+]

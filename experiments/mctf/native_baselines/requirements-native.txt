@@ -1,0 +1,4 @@
+# Search implementations are external dependencies, not copied experiment data.
+openevolve @ git+https://github.com/algorithmicsuperintelligence/openevolve.git@411fb59c886c18704caaffb611e17cf9e7d824d2
+shinka-evolve @ git+https://github.com/SakanaAI/ShinkaEvolve.git@9912af12d423504b8d580f4179fd15f5f88b8c50
+sentence-transformers>=3,<6

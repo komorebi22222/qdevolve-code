@@ -1,0 +1,113 @@
+# Legacy prototype configuration retained for compatibility. The supported
+# trainer uses marl/config.yaml and the CLI documented in docs/mctf_marl_baselines.md.
+# Shared 3v3 configuration for IPPO, MAPPO, VDN, and QMIX.
+# It mirrors config_official_easy_2x4_qd.yaml unless noted otherwise.
+experiment:
+  total_steps: 1000000
+  rollout_steps: 4096
+  checkpoint_interval: 100000
+  eval_interval: 100000
+  eval_seeds: [10042]
+  evaluate_at_end: true
+  progress_interval: 10000
+
+environment:
+  team_size: 3
+  # Use afp for the closest action-space comparison with the current QD/Ada
+  # winners. Use --action-space discrete to reproduce the public RL example.
+  action_space: afp
+  controlled_role: alternate
+  max_rollout_steps:
+  pass_unnormalized_global_state: true
+  pyquaticus_config:
+    gps_env: false
+    env_bounds: [160.0, 80.0]
+    env_bounds_unit: m
+    blue_flag_home: auto
+    red_flag_home: auto
+    flag_homes_unit: m
+    scrimmage_coords: auto
+    scrimmage_coords_unit: m
+    agent_radius: 2.0
+    flag_radius: 2.0
+    flag_keepout: 3.0
+    catch_radius: 10.0
+    slip_radius: 10.0
+    n_circle_segments: 8
+    obstacles:
+    dynamics: surveyor
+    oob_speed_frac: 0.5
+    tau: 0.1
+    sim_speedup_factor: 4
+    default_init: true
+    on_sides_init: true
+    max_score: 20
+    max_time: 600.0
+    tagging_cooldown: 60.0
+    tag_on_collision: false
+    tag_on_oob: true
+    normalize_obs: true
+    normalize_state: false
+    lidar_obs: false
+    render_agent_ids: true
+    render_saving: false
+    suppress_numpy_warnings: true
+  opponents:
+    - name: official_noop
+      baseline: noop
+      action_space: discrete
+    - name: official_competition_easy
+      baseline: mixed
+      mode: competition_easy
+      action_space: afp
+    - name: official_competition_medium
+      baseline: mixed
+      mode: competition_medium
+      action_space: continuous
+    - name: official_heuristic_hard
+      baseline: heuristic
+      mode: hard
+      action_space: continuous
+
+reward:
+  capture: 10.0
+  opponent_capture: 10.0
+  grab: 1.0
+  opponent_grab: 1.0
+  tag: 0.10
+  opponent_tag: 0.10
+  collision: 0.05
+  oob: 0.20
+  potential: 0.05
+  step: 0.0
+
+ppo:
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_ratio: 0.20
+  value_clip: 0.20
+  entropy_coef: 0.01
+  value_coef: 0.50
+  max_grad_norm: 0.50
+  update_epochs: 10
+  minibatch_size: 512
+  hidden_sizes: [256, 256]
+  activation: tanh
+
+value_decomposition:
+  learning_rate: 0.0005
+  gamma: 0.99
+  batch_size: 256
+  replay_capacity: 100000
+  learning_starts: 5000
+  train_frequency: 4
+  gradient_steps: 1
+  target_update_interval: 2000
+  max_grad_norm: 10.0
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_steps: 250000
+  hidden_sizes: [256, 256]
+  activation: relu
+  mixer_embed_dim: 64

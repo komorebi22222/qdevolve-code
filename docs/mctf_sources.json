@@ -1,0 +1,1775 @@
+{
+  "source_files": [
+    {
+      "path": "experiments/mctf/skydiscover/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/__init__.py",
+      "original_sha256": "1273fc844022e815de327bfbda462d0a03028529df5656cf78db18fdaad33128",
+      "release_sha256": "1273fc844022e815de327bfbda462d0a03028529df5656cf78db18fdaad33128",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/_version.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/_version.py",
+      "original_sha256": "92b94c9e71624c4216c5366e18efec7326d5c71c630f25bf517e5eb216769356",
+      "release_sha256": "92b94c9e71624c4216c5366e18efec7326d5c71c630f25bf517e5eb216769356",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/api.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/api.py",
+      "original_sha256": "25c7146960b981d59fea09abbd08cef9baf6c4b552df70841b41712b30c37851",
+      "release_sha256": "25c7146960b981d59fea09abbd08cef9baf6c4b552df70841b41712b30c37851",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/cli.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/cli.py",
+      "original_sha256": "eb89fd82a8e6226cc34114cee48fd26713148fa5ddfabc67ae42a5cc0f0ecb7e",
+      "release_sha256": "eb89fd82a8e6226cc34114cee48fd26713148fa5ddfabc67ae42a5cc0f0ecb7e",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/coevolve/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/coevolve/__init__.py",
+      "original_sha256": "f949e2ee2a4922ca23ab5c43bf8c61bffa03a8dfbd870fea083d0e9ecb7074a9",
+      "release_sha256": "f949e2ee2a4922ca23ab5c43bf8c61bffa03a8dfbd870fea083d0e9ecb7074a9",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/coevolve/adversarial.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/coevolve/adversarial.py",
+      "original_sha256": "ae1a59232ad412e784caa4affa7159f453ed3c7a430f7cb84eea51bc5c2b7a2d",
+      "release_sha256": "ae1a59232ad412e784caa4affa7159f453ed3c7a430f7cb84eea51bc5c2b7a2d",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/config.py",
+      "source": "MCTFQDAblation/skydiscover/config.py",
+      "original_sha256": "cf57fa9245c8294c340c0cb83740b9a54acce2cb5437bc9ac6f75ded78e81e5b",
+      "release_sha256": "cf57fa9245c8294c340c0cb83740b9a54acce2cb5437bc9ac6f75ded78e81e5b",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/__init__.py",
+      "original_sha256": "3ece07de3e34b16798fdf73dba971377f7018b7dd5e060b939b221de1d657d26",
+      "release_sha256": "3ece07de3e34b16798fdf73dba971377f7018b7dd5e060b939b221de1d657d26",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/adaevolve/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/adaevolve/__init__.py",
+      "original_sha256": "daf026a65c65f06eb83ab33c9a51f50479d20b483fb984b14a91a0dc733be96d",
+      "release_sha256": "daf026a65c65f06eb83ab33c9a51f50479d20b483fb984b14a91a0dc733be96d",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/adaevolve/builder.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/adaevolve/builder.py",
+      "original_sha256": "af43964d4078b3aafe9a0611866b3022133e9dd318bf69b991bfe7cf6bc264a5",
+      "release_sha256": "af43964d4078b3aafe9a0611866b3022133e9dd318bf69b991bfe7cf6bc264a5",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/adaevolve/templates/diff_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/adaevolve/templates/diff_user_message.txt",
+      "original_sha256": "596821b3a45454cdb01904611ca0c8c62c39573569d7407d902e736bb562c61e",
+      "release_sha256": "596821b3a45454cdb01904611ca0c8c62c39573569d7407d902e736bb562c61e",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/adaevolve/templates/full_rewrite_prompt_opt_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/adaevolve/templates/full_rewrite_prompt_opt_user_message.txt",
+      "original_sha256": "1c836b24dedc4b138001c0edbaa53939d7da39de59ca9b4b4b3d383079ee61da",
+      "release_sha256": "1c836b24dedc4b138001c0edbaa53939d7da39de59ca9b4b4b3d383079ee61da",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/adaevolve/templates/full_rewrite_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/adaevolve/templates/full_rewrite_user_message.txt",
+      "original_sha256": "d37a309179f179346475b73d0e87da87e4559962085a34e20f0dd0230e481494",
+      "release_sha256": "d37a309179f179346475b73d0e87da87e4559962085a34e20f0dd0230e481494",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/base.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/base.py",
+      "original_sha256": "ce0652c6612b6b4372ae5210a01359ea849bd153a704c64443401d69cc43e59c",
+      "release_sha256": "ce0652c6612b6b4372ae5210a01359ea849bd153a704c64443401d69cc43e59c",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/__init__.py",
+      "original_sha256": "416e7e16f5234d3dadcff9041608e4ebe106824082b964c136d5bbfe3e11d5e3",
+      "release_sha256": "416e7e16f5234d3dadcff9041608e4ebe106824082b964c136d5bbfe3e11d5e3",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/builder.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/builder.py",
+      "original_sha256": "8e9c727125080848813b531d4ca7343454cb581571b2674b2db8b02b6237115d",
+      "release_sha256": "8e9c727125080848813b531d4ca7343454cb581571b2674b2db8b02b6237115d",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/templates/agentic_system_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/templates/agentic_system_message.txt",
+      "original_sha256": "1828df012348c48d8cfb23be4871a3e1aee092fad4bed5d654b3f291550c8578",
+      "release_sha256": "1828df012348c48d8cfb23be4871a3e1aee092fad4bed5d654b3f291550c8578",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/templates/diff_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/templates/diff_user_message.txt",
+      "original_sha256": "c87c2e810a97f6614c17592caf9d0a2633846932ca24933fbbb8797c4d5c476e",
+      "release_sha256": "c87c2e810a97f6614c17592caf9d0a2633846932ca24933fbbb8797c4d5c476e",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/templates/evaluator_system_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/templates/evaluator_system_message.txt",
+      "original_sha256": "ebb9e1f3a49fa8f58dd43bea28209df8c3f9e590acd81534d16db9169a66732b",
+      "release_sha256": "ebb9e1f3a49fa8f58dd43bea28209df8c3f9e590acd81534d16db9169a66732b",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/templates/evaluator_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/templates/evaluator_user_message.txt",
+      "original_sha256": "0dc5fa60ea984a35110c497a04c4fa80bf4ddae0ead5e3084591f1f909dc5005",
+      "release_sha256": "0dc5fa60ea984a35110c497a04c4fa80bf4ddae0ead5e3084591f1f909dc5005",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/templates/from_scratch_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/templates/from_scratch_user_message.txt",
+      "original_sha256": "7300a93390d0410161a3f6346740af3a3f3e8ae8b7f332f5ff72422aa77022f4",
+      "release_sha256": "7300a93390d0410161a3f6346740af3a3f3e8ae8b7f332f5ff72422aa77022f4",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/templates/full_rewrite_prompt_opt_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/templates/full_rewrite_prompt_opt_user_message.txt",
+      "original_sha256": "e2c2b869e3f5fda774e59d30dcee29722067f5b2fdaccd713f950cdf8d94e1a0",
+      "release_sha256": "e2c2b869e3f5fda774e59d30dcee29722067f5b2fdaccd713f950cdf8d94e1a0",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/templates/full_rewrite_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/templates/full_rewrite_user_message.txt",
+      "original_sha256": "1e1cfefdd21049f4a7b03bde5285ff732ed9e02941b7dfc5274850f6bbe6d1e5",
+      "release_sha256": "1e1cfefdd21049f4a7b03bde5285ff732ed9e02941b7dfc5274850f6bbe6d1e5",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/templates/image_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/templates/image_user_message.txt",
+      "original_sha256": "c1397e2f133ca26ed39edfb9445d30630124d56e31016e3b6bd6a73b35dab77e",
+      "release_sha256": "c1397e2f133ca26ed39edfb9445d30630124d56e31016e3b6bd6a73b35dab77e",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/templates/previous_attempt.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/templates/previous_attempt.txt",
+      "original_sha256": "536016d4c23e1b1e194144286b8533dd1cde4d82f7f2f71d48b0a0d778b9932a",
+      "release_sha256": "536016d4c23e1b1e194144286b8533dd1cde4d82f7f2f71d48b0a0d778b9932a",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/templates/process_feedback_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/templates/process_feedback_user_message.txt",
+      "original_sha256": "ead6cd959ff52635432a9d51f76db953df9307c34abbae72a7b08ebd66729183",
+      "release_sha256": "ead6cd959ff52635432a9d51f76db953df9307c34abbae72a7b08ebd66729183",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/default/templates/system_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/default/templates/system_message.txt",
+      "original_sha256": "197756c36a2f4d2ef8da01e3fce780aaaafc4fd51d3d27f405983b138ee18538",
+      "release_sha256": "197756c36a2f4d2ef8da01e3fce780aaaafc4fd51d3d27f405983b138ee18538",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/evox/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/evox/__init__.py",
+      "original_sha256": "eec4c0d77d364af23f73b980bf6e05ac34da885ad55e337ae9e9704df1523c2a",
+      "release_sha256": "eec4c0d77d364af23f73b980bf6e05ac34da885ad55e337ae9e9704df1523c2a",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/evox/builder.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/evox/builder.py",
+      "original_sha256": "93f249fc7352196323b5437188ba55d6991b45b840efe2086c6d50ce763df644",
+      "release_sha256": "93f249fc7352196323b5437188ba55d6991b45b840efe2086c6d50ce763df644",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/evox/formatters.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/evox/formatters.py",
+      "original_sha256": "c03b63cef935271c10a2fd8ba9301b7a59d698364c423014402f4f928131b4c7",
+      "release_sha256": "c03b63cef935271c10a2fd8ba9301b7a59d698364c423014402f4f928131b4c7",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/evox/templates/batch_summary_prompt.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/evox/templates/batch_summary_prompt.txt",
+      "original_sha256": "bd573de4649e0c160d06403c46ef3fac4a2a1c53126d8f861d40ed461d9d4014",
+      "release_sha256": "bd573de4649e0c160d06403c46ef3fac4a2a1c53126d8f861d40ed461d9d4014",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/evox/templates/problem_context_summary_system_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/evox/templates/problem_context_summary_system_message.txt",
+      "original_sha256": "ee51586ca0d5c2a312fdb821f5e6741d3d8d023bf0a8cd6d5a4ce33279720a07",
+      "release_sha256": "ee51586ca0d5c2a312fdb821f5e6741d3d8d023bf0a8cd6d5a4ce33279720a07",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/evox/templates/problem_template.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/evox/templates/problem_template.txt",
+      "original_sha256": "3918a7656c5c3ef09a182ad64ce1a3a80b9ea0b2bb962973ac2dfd0a31d22322",
+      "release_sha256": "3918a7656c5c3ef09a182ad64ce1a3a80b9ea0b2bb962973ac2dfd0a31d22322",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/evox/templates/search_evolution_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/evox/templates/search_evolution_user_message.txt",
+      "original_sha256": "0f875e1631cec1b6c44f7a67db8bb80eb0daf02020542f5982f2aa042472bbe7",
+      "release_sha256": "0f875e1631cec1b6c44f7a67db8bb80eb0daf02020542f5982f2aa042472bbe7",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/evox/templates/stats_insight_system_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/evox/templates/stats_insight_system_message.txt",
+      "original_sha256": "3aa20fdcd3e38d53b8468392977f1edb32c8950cca05be5e1b21b2a0ba873918",
+      "release_sha256": "3aa20fdcd3e38d53b8468392977f1edb32c8950cca05be5e1b21b2a0ba873918",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/evox/templates/system_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/evox/templates/system_message.txt",
+      "original_sha256": "197756c36a2f4d2ef8da01e3fce780aaaafc4fd51d3d27f405983b138ee18538",
+      "release_sha256": "197756c36a2f4d2ef8da01e3fce780aaaafc4fd51d3d27f405983b138ee18538",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/gepa_native/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/gepa_native/__init__.py",
+      "original_sha256": "d724c3319420022b8f81a07e4389275b15cdab5d04cb79f0292d189cce6b1a59",
+      "release_sha256": "d724c3319420022b8f81a07e4389275b15cdab5d04cb79f0292d189cce6b1a59",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/gepa_native/builder.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/gepa_native/builder.py",
+      "original_sha256": "080a0b59f43e21183f04c8a1dcbc5b545e12421c916654887618c5eb47709741",
+      "release_sha256": "080a0b59f43e21183f04c8a1dcbc5b545e12421c916654887618c5eb47709741",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/gepa_native/templates/diff_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/gepa_native/templates/diff_user_message.txt",
+      "original_sha256": "596821b3a45454cdb01904611ca0c8c62c39573569d7407d902e736bb562c61e",
+      "release_sha256": "596821b3a45454cdb01904611ca0c8c62c39573569d7407d902e736bb562c61e",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/gepa_native/templates/full_rewrite_prompt_opt_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/gepa_native/templates/full_rewrite_prompt_opt_user_message.txt",
+      "original_sha256": "1c836b24dedc4b138001c0edbaa53939d7da39de59ca9b4b4b3d383079ee61da",
+      "release_sha256": "1c836b24dedc4b138001c0edbaa53939d7da39de59ca9b4b4b3d383079ee61da",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/gepa_native/templates/full_rewrite_user_message.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/gepa_native/templates/full_rewrite_user_message.txt",
+      "original_sha256": "d37a309179f179346475b73d0e87da87e4559962085a34e20f0dd0230e481494",
+      "release_sha256": "d37a309179f179346475b73d0e87da87e4559962085a34e20f0dd0230e481494",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/human_feedback.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/human_feedback.py",
+      "original_sha256": "4cfbd55c531525bfed46e57130236282c70137f3253de9f9c5ce721dbe54ee06",
+      "release_sha256": "4cfbd55c531525bfed46e57130236282c70137f3253de9f9c5ce721dbe54ee06",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/context_builder/utils.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/context_builder/utils.py",
+      "original_sha256": "2a769fbfd9ebff3c7ceb0bad49ced88c49e8734f337bb923e48703f918840a06",
+      "release_sha256": "2a769fbfd9ebff3c7ceb0bad49ced88c49e8734f337bb923e48703f918840a06",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/evaluation/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/evaluation/__init__.py",
+      "original_sha256": "b6e8c245e4ee14f68eff079cf7b0b8899b56ea08a16120d7f554cd842f7e1707",
+      "release_sha256": "b6e8c245e4ee14f68eff079cf7b0b8899b56ea08a16120d7f554cd842f7e1707",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/evaluation/adversarial_utils.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/evaluation/adversarial_utils.py",
+      "original_sha256": "cfe73a58a7e7d16a44c7ebe266f66a97140d288cf039b496a7a2f36ceca41f32",
+      "release_sha256": "cfe73a58a7e7d16a44c7ebe266f66a97140d288cf039b496a7a2f36ceca41f32",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/evaluation/evaluation_result.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/evaluation/evaluation_result.py",
+      "original_sha256": "e71692de9abcca56bfc70066ae57fc836aaba46a7de37bc991438922e6c7e5ed",
+      "release_sha256": "e71692de9abcca56bfc70066ae57fc836aaba46a7de37bc991438922e6c7e5ed",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/evaluation/evaluator.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/evaluation/evaluator.py",
+      "original_sha256": "eb987bac1d494f00f8e17290d9888148fee3ab0612d4023214ecca6c66c506a9",
+      "release_sha256": "eb987bac1d494f00f8e17290d9888148fee3ab0612d4023214ecca6c66c506a9",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/evaluation/llm_judge.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/evaluation/llm_judge.py",
+      "original_sha256": "91913c8570edd7aa2f28aba2878227728161b15b0261b7a6aae363283a1fbde6",
+      "release_sha256": "91913c8570edd7aa2f28aba2878227728161b15b0261b7a6aae363283a1fbde6",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/evaluation/multiagent_qd.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/evaluation/multiagent_qd.py",
+      "original_sha256": "3eabcdd074979a817f7d846cee7682c1ac405baf8f59cd798a7c772a7d0b64ef",
+      "release_sha256": "3eabcdd074979a817f7d846cee7682c1ac405baf8f59cd798a7c772a7d0b64ef",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/evaluation/process_feedback.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/evaluation/process_feedback.py",
+      "original_sha256": "3c0d1b898e9545aa2c1a25852a829b6b6185de8eb9dffeb808fad498701138af",
+      "release_sha256": "3c0d1b898e9545aa2c1a25852a829b6b6185de8eb9dffeb808fad498701138af",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/evaluation/result_validation.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/evaluation/result_validation.py",
+      "original_sha256": "ebadd2e213772cda770becaf44ba4d2a63c2871c90947a3fde8162fecccd1afc",
+      "release_sha256": "ebadd2e213772cda770becaf44ba4d2a63c2871c90947a3fde8162fecccd1afc",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/extras/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/extras/__init__.py",
+      "original_sha256": "ee1a94acce912c89ba1edd9bd6665807ad9de459cad36e9b3e783c1b81e37e36",
+      "release_sha256": "ee1a94acce912c89ba1edd9bd6665807ad9de459cad36e9b3e783c1b81e37e36",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/extras/external/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/extras/external/__init__.py",
+      "original_sha256": "33588a7f1efe46a2acd463ebec059d86fd0ae28384ae419161bee9415b836e43",
+      "release_sha256": "33588a7f1efe46a2acd463ebec059d86fd0ae28384ae419161bee9415b836e43",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/extras/external/defaults/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/extras/external/defaults/__init__.py",
+      "original_sha256": "4361c8ed15df0ba10277544cfaf91374602a24c3bd624c806b376592e30313b1",
+      "release_sha256": "4361c8ed15df0ba10277544cfaf91374602a24c3bd624c806b376592e30313b1",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/extras/external/defaults/openevolve_default.yaml",
+      "source": "QDEvolve/experiments/mctf/skydiscover/extras/external/defaults/openevolve_default.yaml",
+      "original_sha256": "0df7018d86a51297568e5a80fc7730550cec1a012c483d5570b0214571a85de0",
+      "release_sha256": "0df7018d86a51297568e5a80fc7730550cec1a012c483d5570b0214571a85de0",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/extras/external/defaults/shinkaevolve_default.yaml",
+      "source": "QDEvolve/experiments/mctf/skydiscover/extras/external/defaults/shinkaevolve_default.yaml",
+      "original_sha256": "1751dd5746dce3206b40b2b9919b790bbc3b662ef5751c0b5693032270eab550",
+      "release_sha256": "1751dd5746dce3206b40b2b9919b790bbc3b662ef5751c0b5693032270eab550",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/extras/external/gepa_backend.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/extras/external/gepa_backend.py",
+      "original_sha256": "b54c0fdd738377343338f1d9da8fbc758cff34c227c3c33b8f78d63b2689ad45",
+      "release_sha256": "b54c0fdd738377343338f1d9da8fbc758cff34c227c3c33b8f78d63b2689ad45",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/extras/external/openevolve_backend.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/extras/external/openevolve_backend.py",
+      "original_sha256": "887f5db3ff9a3548a66ecbee8d6469e3679b03655337f12df9661bb672958da4",
+      "release_sha256": "887f5db3ff9a3548a66ecbee8d6469e3679b03655337f12df9661bb672958da4",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/extras/external/shinkaevolve_backend.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/extras/external/shinkaevolve_backend.py",
+      "original_sha256": "f68a30e6835e50d68ecd796bdc99dbd7b80d3dea2359be859af1f65a0e3a5034",
+      "release_sha256": "f68a30e6835e50d68ecd796bdc99dbd7b80d3dea2359be859af1f65a0e3a5034",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/extras/monitor/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/extras/monitor/__init__.py",
+      "original_sha256": "e22806f6c7cc1eca1388985cb254ae030520298c6da5fa6426e276b9e00f3540",
+      "release_sha256": "e22806f6c7cc1eca1388985cb254ae030520298c6da5fa6426e276b9e00f3540",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/extras/monitor/callback.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/extras/monitor/callback.py",
+      "original_sha256": "75ff4ab20dd9a480b14c4d4729700102a6cfb8cb18ee96cd513ae82834d45f37",
+      "release_sha256": "75ff4ab20dd9a480b14c4d4729700102a6cfb8cb18ee96cd513ae82834d45f37",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/extras/monitor/server.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/extras/monitor/server.py",
+      "original_sha256": "b29ac6df69e0e0c9252044ee6bdd881a069786f89326fbb8bff3e70fc1534420",
+      "release_sha256": "b29ac6df69e0e0c9252044ee6bdd881a069786f89326fbb8bff3e70fc1534420",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/extras/monitor/viewer.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/extras/monitor/viewer.py",
+      "original_sha256": "f333759ce766ccbd6c5920878cdf4a59bb63170a46e8a11d89088d364e872510",
+      "release_sha256": "f333759ce766ccbd6c5920878cdf4a59bb63170a46e8a11d89088d364e872510",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/llm/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/llm/__init__.py",
+      "original_sha256": "99891bd240b7ed589fdfd861dec7b364450dedb9d8ea196ee8ead340198668df",
+      "release_sha256": "99891bd240b7ed589fdfd861dec7b364450dedb9d8ea196ee8ead340198668df",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/llm/agentic_generator.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/llm/agentic_generator.py",
+      "original_sha256": "22c7d7d30e382d685da23180421bfaad4fda070159567667b247387b16e304e3",
+      "release_sha256": "22c7d7d30e382d685da23180421bfaad4fda070159567667b247387b16e304e3",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/llm/base.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/llm/base.py",
+      "original_sha256": "01be146e890d9a834a31ad1c3506c40d7825822fb6aaf103cbc354b34cad331f",
+      "release_sha256": "01be146e890d9a834a31ad1c3506c40d7825822fb6aaf103cbc354b34cad331f",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/llm/llm_pool.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/llm/llm_pool.py",
+      "original_sha256": "232adcd704bac353aced6cbe6ef146559157b029e64175ae681df4c6a4cf6f2c",
+      "release_sha256": "232adcd704bac353aced6cbe6ef146559157b029e64175ae681df4c6a4cf6f2c",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/llm/openai.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/llm/openai.py",
+      "original_sha256": "14dd99671c3b649b6b3a2573988490833bbcae01396b1e1fa850e793de7f4a47",
+      "release_sha256": "14dd99671c3b649b6b3a2573988490833bbcae01396b1e1fa850e793de7f4a47",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/llm/request_metrics.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/llm/request_metrics.py",
+      "original_sha256": "34d71f84a663c3d5ef94f575c969c901e64097c7738b1b3d3b6a760d0d661b60",
+      "release_sha256": "34d71f84a663c3d5ef94f575c969c901e64097c7738b1b3d3b6a760d0d661b60",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/marl/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/marl/__init__.py",
+      "original_sha256": "4df0943c1f2f7b990422d4c6261da4cd345c9b20e86dddf6fdc2f23adfe09925",
+      "release_sha256": "4df0943c1f2f7b990422d4c6261da4cd345c9b20e86dddf6fdc2f23adfe09925",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/marl/algorithms.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/marl/algorithms.py",
+      "original_sha256": "33d3547d32403ac9a577da7fcc988e71407e4f8ac715229a1eddf3b731ba4edb",
+      "release_sha256": "33d3547d32403ac9a577da7fcc988e71407e4f8ac715229a1eddf3b731ba4edb",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/marl/checkpoint.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/marl/checkpoint.py",
+      "original_sha256": "2b85dd62f946163a43bad0ff16ce78acefa6a4f0e167a371e4240926a9575655",
+      "release_sha256": "2b85dd62f946163a43bad0ff16ce78acefa6a4f0e167a371e4240926a9575655",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/marl/mctf_env.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/marl/mctf_env.py",
+      "original_sha256": "adddd03311e9eec782bd59411286730efa68553c97244b524119efe72da4d633",
+      "release_sha256": "adddd03311e9eec782bd59411286730efa68553c97244b524119efe72da4d633",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/marl/models.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/marl/models.py",
+      "original_sha256": "46cfc1f6f40ccfe40003a38e7f8bb252a0e9c79d7f5afccd1fee46652baaee72",
+      "release_sha256": "46cfc1f6f40ccfe40003a38e7f8bb252a0e9c79d7f5afccd1fee46652baaee72",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/marl/policy.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/marl/policy.py",
+      "original_sha256": "2d63bcfa55715741b3ebaafea8325719b82e95acc99afaa798ffb9ea679b0924",
+      "release_sha256": "2d63bcfa55715741b3ebaafea8325719b82e95acc99afaa798ffb9ea679b0924",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/marl/solution_template.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/marl/solution_template.py",
+      "original_sha256": "bade1266861f2f8d317c0dc622264b378714f316a7f6c7e5eace459b2142c617",
+      "release_sha256": "bade1266861f2f8d317c0dc622264b378714f316a7f6c7e5eace459b2142c617",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/marl/train.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/marl/train.py",
+      "original_sha256": "cc06cadf6174461cddbdc12d423d8e8918a3c5a06ffaa05f8d3437c7260e3c01",
+      "release_sha256": "cc06cadf6174461cddbdc12d423d8e8918a3c5a06ffaa05f8d3437c7260e3c01",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/marl/tune.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/marl/tune.py",
+      "original_sha256": "b536618b84db9be5c829519e093963f5dff6db38fadbbdf4add1e62c0bf88709",
+      "release_sha256": "b536618b84db9be5c829519e093963f5dff6db38fadbbdf4add1e62c0bf88709",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/prompt/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/prompt/__init__.py",
+      "original_sha256": "59fe1088584c7a883a9ee309dee3d4455c0d41e30da30dbf983d1ab9e40dd310",
+      "release_sha256": "59fe1088584c7a883a9ee309dee3d4455c0d41e30da30dbf983d1ab9e40dd310",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/runner.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/runner.py",
+      "original_sha256": "bf9bd1e0571db45fb81dc270b8e1e3c902683d8055b9bbb08ed481f9c078d7db",
+      "release_sha256": "bf9bd1e0571db45fb81dc270b8e1e3c902683d8055b9bbb08ed481f9c078d7db",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaevolve/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaevolve/__init__.py",
+      "original_sha256": "8ff5125a9adace8587bdce9bb3f67bf3ddf2c4df1d9c362fcefbfb094e54246e",
+      "release_sha256": "8ff5125a9adace8587bdce9bb3f67bf3ddf2c4df1d9c362fcefbfb094e54246e",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaevolve/adaptation.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaevolve/adaptation.py",
+      "original_sha256": "6940b4c2c40713b2648ef92d29861082e07391e961d26dee698297400e79b0fd",
+      "release_sha256": "6940b4c2c40713b2648ef92d29861082e07391e961d26dee698297400e79b0fd",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaevolve/archive/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaevolve/archive/__init__.py",
+      "original_sha256": "da03ec4f201df788149cbbf397a1b8182a866ab8ed1f2b3fe036025487bee88a",
+      "release_sha256": "da03ec4f201df788149cbbf397a1b8182a866ab8ed1f2b3fe036025487bee88a",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaevolve/archive/diversity.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaevolve/archive/diversity.py",
+      "original_sha256": "69c67949fd9310e8e0d4b27a1b89b00b14515cdba8d91d3458cf691d8b3996fc",
+      "release_sha256": "69c67949fd9310e8e0d4b27a1b89b00b14515cdba8d91d3458cf691d8b3996fc",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaevolve/archive/unified_archive.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaevolve/archive/unified_archive.py",
+      "original_sha256": "d1adc787d477bccb15cb1c1b23b0421deedd2340548f43113f91f77ea53fa1d4",
+      "release_sha256": "d1adc787d477bccb15cb1c1b23b0421deedd2340548f43113f91f77ea53fa1d4",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaevolve/controller.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaevolve/controller.py",
+      "original_sha256": "1b9bf2c516100eff01bb92e87771cc21f937627d68032739075c0997d6f0e5e9",
+      "release_sha256": "1b9bf2c516100eff01bb92e87771cc21f937627d68032739075c0997d6f0e5e9",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaevolve/database.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaevolve/database.py",
+      "original_sha256": "be9b7898fd0fa433d479ed1077abb0a9205b2af4f8c5c6833beb083b2fe59021",
+      "release_sha256": "be9b7898fd0fa433d479ed1077abb0a9205b2af4f8c5c6833beb083b2fe59021",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaevolve/paradigm/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaevolve/paradigm/__init__.py",
+      "original_sha256": "4839e820657d6df38d286d3419f71b58521db3cc7ea18eb78e5bbed1c8f8697f",
+      "release_sha256": "4839e820657d6df38d286d3419f71b58521db3cc7ea18eb78e5bbed1c8f8697f",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaevolve/paradigm/generator.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaevolve/paradigm/generator.py",
+      "original_sha256": "0ea9fa6db90ed8e72d596abbce5ebb3bf868b1e6fd077c19ae0e04465b48632e",
+      "release_sha256": "0ea9fa6db90ed8e72d596abbce5ebb3bf868b1e6fd077c19ae0e04465b48632e",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaevolve/paradigm/tracker.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaevolve/paradigm/tracker.py",
+      "original_sha256": "99072a0e0fbc713d40dfb2001cc797e22c96e2ff74dbf612f49b58965a32c5c3",
+      "release_sha256": "99072a0e0fbc713d40dfb2001cc797e22c96e2ff74dbf612f49b58965a32c5c3",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaptive_hqd/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaptive_hqd/__init__.py",
+      "original_sha256": "41d5414676f4b520b217e12190d31afae72a9318cf91d06f01cdcf0115b1a18f",
+      "release_sha256": "41d5414676f4b520b217e12190d31afae72a9318cf91d06f01cdcf0115b1a18f",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaptive_hqd/controller.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaptive_hqd/controller.py",
+      "original_sha256": "9b8e05c5225f9b9f963df76d2b0eecbd4d0d37e0144618de6e5997333b1746fd",
+      "release_sha256": "9b8e05c5225f9b9f963df76d2b0eecbd4d0d37e0144618de6e5997333b1746fd",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/adaptive_hqd/database.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/adaptive_hqd/database.py",
+      "original_sha256": "c7b7c29a7753c84602cd33863b542f3f75043cd9c6bd722c9e0b8a8beb756df7",
+      "release_sha256": "c7b7c29a7753c84602cd33863b542f3f75043cd9c6bd722c9e0b8a8beb756df7",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/base_database.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/base_database.py",
+      "original_sha256": "d019d7a9b7634b51f7b950480dc7e5d880c54cca601e494cee4c136284c217cc",
+      "release_sha256": "d019d7a9b7634b51f7b950480dc7e5d880c54cca601e494cee4c136284c217cc",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/beam_search/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/beam_search/__init__.py",
+      "original_sha256": "a286d5229cd2ec192b83db4755015722590948da8433e600af168b69c6f138cf",
+      "release_sha256": "a286d5229cd2ec192b83db4755015722590948da8433e600af168b69c6f138cf",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/beam_search/database.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/beam_search/database.py",
+      "original_sha256": "0450f8e9b46f99b4f75c83a50b29399f4cb9f300cdd500f4ac5b1eeb917cfd3d",
+      "release_sha256": "0450f8e9b46f99b4f75c83a50b29399f4cb9f300cdd500f4ac5b1eeb917cfd3d",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/best_of_n/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/best_of_n/__init__.py",
+      "original_sha256": "9856e359cf031865f9cf85b4d6ee44cec87c8c9d01b382b4d2d39cf5a6b942d9",
+      "release_sha256": "9856e359cf031865f9cf85b4d6ee44cec87c8c9d01b382b4d2d39cf5a6b942d9",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/best_of_n/database.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/best_of_n/database.py",
+      "original_sha256": "52135aa34b14ae5b88da2efe19a18cb50bd77500041bf662b11200dd1855a4ad",
+      "release_sha256": "52135aa34b14ae5b88da2efe19a18cb50bd77500041bf662b11200dd1855a4ad",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/default_discovery_controller.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/default_discovery_controller.py",
+      "original_sha256": "43974363af5a530db86245d62a1dd946ff75449e6ebe83bded1acd9b56e0996d",
+      "release_sha256": "43974363af5a530db86245d62a1dd946ff75449e6ebe83bded1acd9b56e0996d",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/__init__.py",
+      "original_sha256": "23f53f9c6a7cd2c137f218ca863e0e87c81930af4d4d47e14db6158df478e0b0",
+      "release_sha256": "23f53f9c6a7cd2c137f218ca863e0e87c81930af4d4d47e14db6158df478e0b0",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/config/evox_search_sys_prompt.txt",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/config/evox_search_sys_prompt.txt",
+      "original_sha256": "c3cb57c3460a22469895bea4d0a4da706448bdb194a3cb39f02153f099884f03",
+      "release_sha256": "c3cb57c3460a22469895bea4d0a4da706448bdb194a3cb39f02153f099884f03",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/config/search.yaml",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/config/search.yaml",
+      "original_sha256": "9a21e5a6cc9717bd26edfbf549baddde7cdd4a2cb00c392d99069c7ffdd5be08",
+      "release_sha256": "9a21e5a6cc9717bd26edfbf549baddde7cdd4a2cb00c392d99069c7ffdd5be08",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/controller.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/controller.py",
+      "original_sha256": "bb3ddd10d53466921123918dcbe6cb4ce24fad6e7c11a42e2e50455115c221f5",
+      "release_sha256": "bb3ddd10d53466921123918dcbe6cb4ce24fad6e7c11a42e2e50455115c221f5",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/database/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/database/__init__.py",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/database/initial_search_strategy.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/database/initial_search_strategy.py",
+      "original_sha256": "a55e01ecc04d7157a3595da9a2f3ffcf3093d0eb7fea83a2ec322faa5da9a429",
+      "release_sha256": "a55e01ecc04d7157a3595da9a2f3ffcf3093d0eb7fea83a2ec322faa5da9a429",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/database/search_strategy_db.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/database/search_strategy_db.py",
+      "original_sha256": "ecc4d4f7b9dcacf905013622593e0e8dae6f93c557e439524972fbccba3dfdf5",
+      "release_sha256": "ecc4d4f7b9dcacf905013622593e0e8dae6f93c557e439524972fbccba3dfdf5",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/database/search_strategy_evaluator.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/database/search_strategy_evaluator.py",
+      "original_sha256": "edae1d2b8f9c042ff79facf0e07fe0e7ca9022ee4a1dfc88fcfb5b28766f6fb6",
+      "release_sha256": "edae1d2b8f9c042ff79facf0e07fe0e7ca9022ee4a1dfc88fcfb5b28766f6fb6",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/utils/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/utils/__init__.py",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/utils/coevolve_logging.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/utils/coevolve_logging.py",
+      "original_sha256": "3be9444c9fd59de55c0a46c0f1a4519cd65ab8630e1a3631d2c430de2bdbf3de",
+      "release_sha256": "3be9444c9fd59de55c0a46c0f1a4519cd65ab8630e1a3631d2c430de2bdbf3de",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/utils/search_scorer.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/utils/search_scorer.py",
+      "original_sha256": "89f38d11b3f77586b7878a98e25153d5bef3a8e4f8a8763e05694f7b2cc2d874",
+      "release_sha256": "89f38d11b3f77586b7878a98e25153d5bef3a8e4f8a8763e05694f7b2cc2d874",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/utils/template.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/utils/template.py",
+      "original_sha256": "852d8c2b49c3878b09ed13eb00d95c24963ed0a6fe60fb9f1c87bd374f4a757f",
+      "release_sha256": "852d8c2b49c3878b09ed13eb00d95c24963ed0a6fe60fb9f1c87bd374f4a757f",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/evox/utils/variation_operator_generator.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/evox/utils/variation_operator_generator.py",
+      "original_sha256": "857ebfdb6a06abd50d9cdda2afcd84c25ac26422b40be0a3aa42880ffec3454f",
+      "release_sha256": "857ebfdb6a06abd50d9cdda2afcd84c25ac26422b40be0a3aa42880ffec3454f",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/gepa_native/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/gepa_native/__init__.py",
+      "original_sha256": "00960871775455f0b2c929452f34cb851fea04909850fbac6b247893c346ba1b",
+      "release_sha256": "00960871775455f0b2c929452f34cb851fea04909850fbac6b247893c346ba1b",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/gepa_native/controller.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/gepa_native/controller.py",
+      "original_sha256": "e6c7590ff315bd280c32c56f07c4bcf4527e1c2bc7dddaf430a6abb404d6872f",
+      "release_sha256": "e6c7590ff315bd280c32c56f07c4bcf4527e1c2bc7dddaf430a6abb404d6872f",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/gepa_native/database.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/gepa_native/database.py",
+      "original_sha256": "8128d1b2d7411331bd59b4218ebcc43ec5fc0bff733c3aa010233faa9fa5b4b9",
+      "release_sha256": "8128d1b2d7411331bd59b4218ebcc43ec5fc0bff733c3aa010233faa9fa5b4b9",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/gepa_native/pareto_utils.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/gepa_native/pareto_utils.py",
+      "original_sha256": "373629a553c5543144a44dea62f8c5d251ae38f55acfeaa18e818031acd98770",
+      "release_sha256": "373629a553c5543144a44dea62f8c5d251ae38f55acfeaa18e818031acd98770",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/hqd/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/hqd/__init__.py",
+      "original_sha256": "2bd204fdffff76d39ed8de375bb782cf6b1b7b7d22c82ef9f0e78db65d46e4c4",
+      "release_sha256": "2bd204fdffff76d39ed8de375bb782cf6b1b7b7d22c82ef9f0e78db65d46e4c4",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/hqd/controller.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/hqd/controller.py",
+      "original_sha256": "cb54f4dde21ece1c9f9623c384d917673b3752045e08f704e88b583e6a9449c4",
+      "release_sha256": "cb54f4dde21ece1c9f9623c384d917673b3752045e08f704e88b583e6a9449c4",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/hqd/database.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/hqd/database.py",
+      "original_sha256": "2a71a5a8176150c8091ff6c64207bf2ce1d4e028cd64b367cba417985367b9d5",
+      "release_sha256": "2a71a5a8176150c8091ff6c64207bf2ce1d4e028cd64b367cba417985367b9d5",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/multiagent_qd/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/multiagent_qd/__init__.py",
+      "original_sha256": "c1a081ac82e82c17d9dc0815fce21c1ad5004505ac224b343af9cc9ec15e67a4",
+      "release_sha256": "c1a081ac82e82c17d9dc0815fce21c1ad5004505ac224b343af9cc9ec15e67a4",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/multiagent_qd/database.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/multiagent_qd/database.py",
+      "original_sha256": "be6ff03a4aa11b57806c2f8a290e5e735b2c25de07376f72d62bf338c8d2d1b5",
+      "release_sha256": "be6ff03a4aa11b57806c2f8a290e5e735b2c25de07376f72d62bf338c8d2d1b5",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/openevolve_native/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/openevolve_native/__init__.py",
+      "original_sha256": "81cc245545665a58d8ec2b2afc6f157031ce4b3341d0a68572e641e657a57272",
+      "release_sha256": "81cc245545665a58d8ec2b2afc6f157031ce4b3341d0a68572e641e657a57272",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/openevolve_native/database.py",
+      "source": "MCTFQDAblation/skydiscover/search/openevolve_native/database.py",
+      "original_sha256": "7da042fba1b780d4f50bde49ef2547bcb8c1453eba228f1db23417aff12a110e",
+      "release_sha256": "7da042fba1b780d4f50bde49ef2547bcb8c1453eba228f1db23417aff12a110e",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/registry.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/registry.py",
+      "original_sha256": "fbc1c742be539942c730176f83faa0a0318077c970b4eb9298b6af51a6dba50d",
+      "release_sha256": "fbc1c742be539942c730176f83faa0a0318077c970b4eb9298b6af51a6dba50d",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/route.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/route.py",
+      "original_sha256": "3c76dc0baeecd6298fbf0f990bd2de66aa38a16ea91261458c22a0f00b46a4d8",
+      "release_sha256": "3c76dc0baeecd6298fbf0f990bd2de66aa38a16ea91261458c22a0f00b46a4d8",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/topk/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/topk/__init__.py",
+      "original_sha256": "ca08f00dc342d8383b346635a105903b27c79f651092dcb9a22cb642ad795ddd",
+      "release_sha256": "ca08f00dc342d8383b346635a105903b27c79f651092dcb9a22cb642ad795ddd",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/topk/database.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/topk/database.py",
+      "original_sha256": "4221cd4cd179c307629e969db29b9f5618bc0f136e7960f1b65072fe118fb640",
+      "release_sha256": "4221cd4cd179c307629e969db29b9f5618bc0f136e7960f1b65072fe118fb640",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/utils/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/utils/__init__.py",
+      "original_sha256": "b1dfe5660778f93dd9fb8f5f80b6bed2edfc63eef525f25077a7b918974c6e25",
+      "release_sha256": "b1dfe5660778f93dd9fb8f5f80b6bed2edfc63eef525f25077a7b918974c6e25",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/utils/checkpoint_manager.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/utils/checkpoint_manager.py",
+      "original_sha256": "e0d44f68396cfeb85c771eb0c6ed31e30f98a6c9799576230d097a980e83396a",
+      "release_sha256": "e0d44f68396cfeb85c771eb0c6ed31e30f98a6c9799576230d097a980e83396a",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/utils/discovery_utils.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/utils/discovery_utils.py",
+      "original_sha256": "1048f32ca43b97a40e40f4a4c7272c93a9d71080b612b67dc58e8528c15bf578",
+      "release_sha256": "1048f32ca43b97a40e40f4a4c7272c93a9d71080b612b67dc58e8528c15bf578",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/search/utils/logging_utils.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/search/utils/logging_utils.py",
+      "original_sha256": "3e0a39a720607575290ac208a1f07431ece512b282e98f635c36c4d1b2f6be0e",
+      "release_sha256": "3e0a39a720607575290ac208a1f07431ece512b282e98f635c36c4d1b2f6be0e",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/utils/__init__.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/utils/__init__.py",
+      "original_sha256": "10feff91b9ce7514ebe8d8d89bab7a576588f69f9dca0f0c6d87107c923ebbe5",
+      "release_sha256": "10feff91b9ce7514ebe8d8d89bab7a576588f69f9dca0f0c6d87107c923ebbe5",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/utils/async_utils.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/utils/async_utils.py",
+      "original_sha256": "e6c628b16271118f9516a790a2cc0b341f5d74def4d18e67bbfe832d45e4a4f4",
+      "release_sha256": "e6c628b16271118f9516a790a2cc0b341f5d74def4d18e67bbfe832d45e4a4f4",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/utils/code_utils.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/utils/code_utils.py",
+      "original_sha256": "9f4b6a9d5b70c57540e9785a37f15d14b8b4a5a09c8ff83c048ed0b3f21c77e9",
+      "release_sha256": "9f4b6a9d5b70c57540e9785a37f15d14b8b4a5a09c8ff83c048ed0b3f21c77e9",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/utils/metrics.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/utils/metrics.py",
+      "original_sha256": "9aaa69b7ac537b9304fb4cb02054f6a3c5380ac426b9169acb4f0fa831512160",
+      "release_sha256": "9aaa69b7ac537b9304fb4cb02054f6a3c5380ac426b9169acb4f0fa831512160",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/skydiscover/utils/prepare.py",
+      "source": "QDEvolve/experiments/mctf/skydiscover/utils/prepare.py",
+      "original_sha256": "5d998246ce56defce6efe61548416aef7385fb807556c68112b2ec098be23a0c",
+      "release_sha256": "5d998246ce56defce6efe61548416aef7385fb807556c68112b2ec098be23a0c",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/suite/__init__.py",
+      "source": "QDEvolve/experiments/mctf/suite/__init__.py",
+      "original_sha256": "98dd51cb082626d90bc8422eda4b7f32c2305b94a81bc99733fa34817b153e38",
+      "release_sha256": "98dd51cb082626d90bc8422eda4b7f32c2305b94a81bc99733fa34817b153e38",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/suite/configuration.py",
+      "source": "MCTFQDAblation/suite/configuration.py",
+      "original_sha256": "60c7d4847d64664029fafaf0395ff464b5c9b92f7be4604c194f1310c18377b3",
+      "release_sha256": "286a983e5a9cf489310367cc4bb6e1a03a7fe126ceb79129cd4091fa6e7c371b",
+      "modified_in_release": true
+    },
+    {
+      "path": "experiments/mctf/suite/controllers.py",
+      "source": "MCTFQDAblation/suite/controllers.py",
+      "original_sha256": "44b3ce3bfabc60cc8efb3b2d7ad0dff2d3b8fa51d1ed0e7dcdfc2ca4a05260f4",
+      "release_sha256": "44b3ce3bfabc60cc8efb3b2d7ad0dff2d3b8fa51d1ed0e7dcdfc2ca4a05260f4",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/suite/evaluator.py",
+      "source": "MCTFQDAblation/suite/evaluator.py",
+      "original_sha256": "99a6a77d36910a2c9e63c5252b524b7188b59e89107e71a6e4dc0cb470b97ab8",
+      "release_sha256": "99a6a77d36910a2c9e63c5252b524b7188b59e89107e71a6e4dc0cb470b97ab8",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/suite/feedback_capture.py",
+      "source": "QDEvolve/experiments/mctf/suite/feedback_capture.py",
+      "original_sha256": "65c4ce836e96df4d0b8d38f5c27a41b5c7a3f4c20614d75a8d05cc111d94d382",
+      "release_sha256": "65c4ce836e96df4d0b8d38f5c27a41b5c7a3f4c20614d75a8d05cc111d94d382",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/suite/feedback_prompt.py",
+      "source": "MCTFQDAblation/suite/feedback_prompt.py",
+      "original_sha256": "7c0e76a5ae993420585999f235c2ca51062d2d4ed60ec11704693b385f0c78e0",
+      "release_sha256": "7c0e76a5ae993420585999f235c2ca51062d2d4ed60ec11704693b385f0c78e0",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/suite/references/ada.yaml",
+      "source": "QDEvolve/experiments/mctf/suite/references/ada.yaml",
+      "original_sha256": "2717c79cd65f9c815784078b3295c870da8a58c08f013c90755ecdc87bc5d4f9",
+      "release_sha256": "caaa20683797b6b488670304ce538d5dbd746aee4f22531b3370d600f26fa7a1",
+      "modified_in_release": true
+    },
+    {
+      "path": "experiments/mctf/suite/references/qd_calibration.yaml",
+      "source": "QDEvolve/experiments/mctf/suite/references/qd_calibration.yaml",
+      "original_sha256": "c6d4112364a3e295367daa543742a6eff7834c9742ae49a530f8b063c3e4bb10",
+      "release_sha256": "c6d4112364a3e295367daa543742a6eff7834c9742ae49a530f8b063c3e4bb10",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/suite/run.py",
+      "source": "MCTFQDAblation/suite/run.py",
+      "original_sha256": "762e9cb72651755125459a264a9396007df86d8f37711bcf7c6e5dd5ded03793",
+      "release_sha256": "9812443899670f8eac41ba23767ea7a729083cdccd8966abcaa574e624412979",
+      "modified_in_release": true
+    },
+    {
+      "path": "experiments/mctf/suite/storage.py",
+      "source": "QDEvolve/experiments/mctf/suite/storage.py",
+      "original_sha256": "6c85061370c0967340870d5f84af9ee3ff354ddc0896addc0f29fa5ffc246b76",
+      "release_sha256": "6c85061370c0967340870d5f84af9ee3ff354ddc0896addc0f29fa5ffc246b76",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/controlled_coevo/__init__.py",
+      "source": "QDEvolve/experiments/mctf/controlled_coevo/__init__.py",
+      "original_sha256": "d6de84cd76ec8e438d23c3ff10aaa92d11f2d89ab5db94b4e0a5b3a3471051e5",
+      "release_sha256": "d6de84cd76ec8e438d23c3ff10aaa92d11f2d89ab5db94b4e0a5b3a3471051e5",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/controlled_coevo/controller.py",
+      "source": "MCTFQDAblation/controlled_coevo/controller.py",
+      "original_sha256": "914cc1a44387608ad4ec11f24f461d4ac6d6016cbd4f7a9eda7d2282996406ab",
+      "release_sha256": "53813bd3fd0a6b31a6179d347433001b8111ebfffaf6a50ca4ad929de424a8b5",
+      "modified_in_release": true
+    },
+    {
+      "path": "experiments/mctf/controlled_coevo/evaluator.py",
+      "source": "QDEvolve/experiments/mctf/controlled_coevo/evaluator.py",
+      "original_sha256": "11d427f9f93f9ecbcdd8e677cb04327c6fdee81bf58724a9fb453ca7f8ed206b",
+      "release_sha256": "11d427f9f93f9ecbcdd8e677cb04327c6fdee81bf58724a9fb453ca7f8ed206b",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/controlled_coevo/protocol.py",
+      "source": "MCTFQDAblation/controlled_coevo/protocol.py",
+      "original_sha256": "d373b7686fc3b0262529cdabb20748ce5df0798b19de752900d87f3ef9b96df8",
+      "release_sha256": "d373b7686fc3b0262529cdabb20748ce5df0798b19de752900d87f3ef9b96df8",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/controlled_coevo/reference_oss.yaml",
+      "source": "QDEvolve/experiments/mctf/controlled_coevo/reference_oss.yaml",
+      "original_sha256": "4e2f7015b51551fdbf6cf62f12008fe1a61225baed8e2d1c850bb9fc3e9ba5de",
+      "release_sha256": "4e2f7015b51551fdbf6cf62f12008fe1a61225baed8e2d1c850bb9fc3e9ba5de",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/controlled_coevo/reference_qwen.yaml",
+      "source": "QDEvolve/experiments/mctf/controlled_coevo/reference_qwen.yaml",
+      "original_sha256": "9d4f0a5a490f3cad34a65952c192c576181f1b55f2b16b365c350063257d5ea5",
+      "release_sha256": "c7c290d32c6e170842bcb7680cc176af79c6265e5fd130b63f71f4feb60bb3a0",
+      "modified_in_release": true
+    },
+    {
+      "path": "experiments/mctf/controlled_coevo/refresh_failures.py",
+      "source": "QDEvolve/experiments/mctf/controlled_coevo/refresh_failures.py",
+      "original_sha256": "64d782f1b265198ab4d58cee72e05e7cca7aa0660a50b0d034320fdf3538e4e8",
+      "release_sha256": "64d782f1b265198ab4d58cee72e05e7cca7aa0660a50b0d034320fdf3538e4e8",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/controlled_coevo/run.py",
+      "source": "QDEvolve/experiments/mctf/controlled_coevo/run.py",
+      "original_sha256": "ddfe403d69d31d298e9c3f760766223d91459a31a8ec15fd5a65136a9d98e039",
+      "release_sha256": "ddfe403d69d31d298e9c3f760766223d91459a31a8ec15fd5a65136a9d98e039",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/league/__init__.py",
+      "source": "QDEvolve/experiments/mctf/league/__init__.py",
+      "original_sha256": "9fae85282db8cfbf6b35a1ea8153868dc9d0d1bea04665bbf38c24868ed3f1dd",
+      "release_sha256": "9fae85282db8cfbf6b35a1ea8153868dc9d0d1bea04665bbf38c24868ed3f1dd",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/league/common.py",
+      "source": "QDEvolve/experiments/mctf/league/common.py",
+      "original_sha256": "c9edce73332fedc89ab03bb78afe25214059d4e9c8f8b3d0d5bd30a3f3de2fd1",
+      "release_sha256": "c9edce73332fedc89ab03bb78afe25214059d4e9c8f8b3d0d5bd30a3f3de2fd1",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/league/config.yaml",
+      "source": "QDEvolve/experiments/mctf/league/config.yaml",
+      "original_sha256": "7dad5dcb5791fbf74e9e4dcae3b1dcdb1f47bc2b0e1f4b1cb98ad585fc0e9461",
+      "release_sha256": "7dad5dcb5791fbf74e9e4dcae3b1dcdb1f47bc2b0e1f4b1cb98ad585fc0e9461",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/league/crossplay.py",
+      "source": "QDEvolve/experiments/mctf/league/crossplay.py",
+      "original_sha256": "e77a0c40b47088925a3fb8c3716cc69bd5d106c335fdb492830bbde2d6c0d320",
+      "release_sha256": "e77a0c40b47088925a3fb8c3716cc69bd5d106c335fdb492830bbde2d6c0d320",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/league/evaluator.py",
+      "source": "QDEvolve/experiments/mctf/league/evaluator.py",
+      "original_sha256": "a072760bcef63c306702de75bc57c33cb39d70bbd7a24ae5e3f2f47a27ad1ac3",
+      "release_sha256": "a072760bcef63c306702de75bc57c33cb39d70bbd7a24ae5e3f2f47a27ad1ac3",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/league/matches.py",
+      "source": "QDEvolve/experiments/mctf/league/matches.py",
+      "original_sha256": "f29662e30cef60cfb8b2ca0a68d6d548ae5021e5e1225bf2a93faf333a8a800e",
+      "release_sha256": "f29662e30cef60cfb8b2ca0a68d6d548ae5021e5e1225bf2a93faf333a8a800e",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/league/model.yaml",
+      "source": "QDEvolve/experiments/mctf/league/model.yaml",
+      "original_sha256": "8dba7d8336f6f630f16b173c32cf55c432583b80f432ed600a4f72dd230be3e2",
+      "release_sha256": "8dba7d8336f6f630f16b173c32cf55c432583b80f432ed600a4f72dd230be3e2",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/league/run.py",
+      "source": "QDEvolve/experiments/mctf/league/run.py",
+      "original_sha256": "a67e326f3f6a562253d443bc6866998d070939cc081c381540d6bb39d342fcd7",
+      "release_sha256": "a67e326f3f6a562253d443bc6866998d070939cc081c381540d6bb39d342fcd7",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/league/worker.py",
+      "source": "QDEvolve/experiments/mctf/league/worker.py",
+      "original_sha256": "f718fe1929b91f8e423c6c261eebb9c7e30813d09d7af6bd17e1599fb873e6b7",
+      "release_sha256": "f718fe1929b91f8e423c6c261eebb9c7e30813d09d7af6bd17e1599fb873e6b7",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_fixed_v1.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_fixed_v1.py",
+      "original_sha256": "837e8cf5de4e076523b2eccb26d39dd8306ded074f63da25b3fc31a1ff4d748b",
+      "release_sha256": "837e8cf5de4e076523b2eccb26d39dd8306ded074f63da25b3fc31a1ff4d748b",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_fixed_v2.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_fixed_v2.py",
+      "original_sha256": "dc1455f9008da96399d2b8ed4f4443e8c469fde4b3fd6c33ab38df19229c6dc4",
+      "release_sha256": "dc1455f9008da96399d2b8ed4f4443e8c469fde4b3fd6c33ab38df19229c6dc4",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_partial_v1.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_partial_v1.py",
+      "original_sha256": "6264ccd50143f44eb5101fd366895b72a93a2feb0190af03982acfd456961e47",
+      "release_sha256": "6264ccd50143f44eb5101fd366895b72a93a2feb0190af03982acfd456961e47",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_partial_v2.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_partial_v2.py",
+      "original_sha256": "aed7602931257a6c0a2013962e37e1d7bc8eca52b2b8aede99d7b96f23f7f2fc",
+      "release_sha256": "aed7602931257a6c0a2013962e37e1d7bc8eca52b2b8aede99d7b96f23f7f2fc",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_rotating_v1.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_rotating_v1.py",
+      "original_sha256": "1e8f66e5be270f9aafbc3493d3812e5003a185f326302d683fc94c967f02d24e",
+      "release_sha256": "1e8f66e5be270f9aafbc3493d3812e5003a185f326302d683fc94c967f02d24e",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_rotating_v2.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_rotating_v2.py",
+      "original_sha256": "aafc414b0c21f10e19d9b04babcbb7b0a543818d9ff240241083b6479da4c2e9",
+      "release_sha256": "aafc414b0c21f10e19d9b04babcbb7b0a543818d9ff240241083b6479da4c2e9",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_fixed_v1.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_fixed_v1.py",
+      "original_sha256": "66582fb54dd94aa30758f378b0cf11d67a376eebde645869eb07bfe8fb366965",
+      "release_sha256": "66582fb54dd94aa30758f378b0cf11d67a376eebde645869eb07bfe8fb366965",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_fixed_v2.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_fixed_v2.py",
+      "original_sha256": "b97f227d1fe1db6d61fbbe8ec8d4774e62112b0e7b7d852f2f666786d2cd5965",
+      "release_sha256": "b97f227d1fe1db6d61fbbe8ec8d4774e62112b0e7b7d852f2f666786d2cd5965",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_fixed_v3.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_fixed_v3.py",
+      "original_sha256": "640ebc8099ba21efa533a812be61c8bb313cae3e5241537dbf95d123a0c8a88b",
+      "release_sha256": "640ebc8099ba21efa533a812be61c8bb313cae3e5241537dbf95d123a0c8a88b",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_partial_v1.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_partial_v1.py",
+      "original_sha256": "2cb01698c9f379896d73f61e077220934569cc12900a04363e1b863a897b14ac",
+      "release_sha256": "2cb01698c9f379896d73f61e077220934569cc12900a04363e1b863a897b14ac",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_partial_v2.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_partial_v2.py",
+      "original_sha256": "87d2967e3d7535df10b05b339d7cb719831132fa0818429504cf5c87a3f4c5fa",
+      "release_sha256": "87d2967e3d7535df10b05b339d7cb719831132fa0818429504cf5c87a3f4c5fa",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_rotating_v1.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_rotating_v1.py",
+      "original_sha256": "a30f11541b2163ac96b6f6077722828ecadc42c1ba0141eb85609663fc2849e2",
+      "release_sha256": "a30f11541b2163ac96b6f6077722828ecadc42c1ba0141eb85609663fc2849e2",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_rotating_v2.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_rotating_v2.py",
+      "original_sha256": "c57deb95a7786f6a74e849281e80462d6f051cfc9f48f07f1e1c715f913c929b",
+      "release_sha256": "c57deb95a7786f6a74e849281e80462d6f051cfc9f48f07f1e1c715f913c929b",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_fixed_v1.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_fixed_v1.py",
+      "original_sha256": "398009348f8e07201802d7d3c3dcf4c00e09197f9f45da90b21937070c3acde6",
+      "release_sha256": "398009348f8e07201802d7d3c3dcf4c00e09197f9f45da90b21937070c3acde6",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_fixed_v2.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_fixed_v2.py",
+      "original_sha256": "050db5deb336b6ccbd2e0f4e2f4b2bc08025f72c0689284e7e5c76329566c4d7",
+      "release_sha256": "050db5deb336b6ccbd2e0f4e2f4b2bc08025f72c0689284e7e5c76329566c4d7",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_partial_v1.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_partial_v1.py",
+      "original_sha256": "04b3acd6a067a9fb4d43df3ae6168188d7dff7e032bae9620eeb8a6c42bd7359",
+      "release_sha256": "04b3acd6a067a9fb4d43df3ae6168188d7dff7e032bae9620eeb8a6c42bd7359",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_partial_v2.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_partial_v2.py",
+      "original_sha256": "7c579434e1b51ecd4b0c4769148cf7f928bee950231af35d8d0c8ff7e388a2a4",
+      "release_sha256": "7c579434e1b51ecd4b0c4769148cf7f928bee950231af35d8d0c8ff7e388a2a4",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_rotating_v1.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_rotating_v1.py",
+      "original_sha256": "119ccc34ec0a944a6e5ba755390edf57b24c6b9422f1461c04f9499c95861b89",
+      "release_sha256": "119ccc34ec0a944a6e5ba755390edf57b24c6b9422f1461c04f9499c95861b89",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_rotating_v2.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_rotating_v2.py",
+      "original_sha256": "ded3492f3b82cab2155b81dea4e2704d4b3ff372757d3eacaec8f603b6c4ce56",
+      "release_sha256": "ded3492f3b82cab2155b81dea4e2704d4b3ff372757d3eacaec8f603b6c4ce56",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config.yaml",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config.yaml",
+      "original_sha256": "e5038ee05c6e9412336c2b380afc88122e285d79dabb06488b7483353015f6ae",
+      "release_sha256": "e5038ee05c6e9412336c2b380afc88122e285d79dabb06488b7483353015f6ae",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_marl_baselines.yaml",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_marl_baselines.yaml",
+      "original_sha256": "2edd2b10dc560d7009f201c47ca0fb053f1da61d34acfe0e79d780a0007e2441",
+      "release_sha256": "2edd2b10dc560d7009f201c47ca0fb053f1da61d34acfe0e79d780a0007e2441",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_ada.yaml",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_ada.yaml",
+      "original_sha256": "2717c79cd65f9c815784078b3295c870da8a58c08f013c90755ecdc87bc5d4f9",
+      "release_sha256": "2717c79cd65f9c815784078b3295c870da8a58c08f013c90755ecdc87bc5d4f9",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_adaptive_hqd_local.yaml",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_adaptive_hqd_local.yaml",
+      "original_sha256": "bac7e4ac765023d46d58764c368db1677788f13d4aa668d2f5d00b3b49809bc9",
+      "release_sha256": "bac7e4ac765023d46d58764c368db1677788f13d4aa668d2f5d00b3b49809bc9",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_adaptive_hqd_seed43_local.yaml",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_adaptive_hqd_seed43_local.yaml",
+      "original_sha256": "07eefc88e19d65ff7278f731a367c4d0221c434d41559433203d8b9e860af1bf",
+      "release_sha256": "07eefc88e19d65ff7278f731a367c4d0221c434d41559433203d8b9e860af1bf",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_hqd_posture_rotation_v7_local.yaml",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_hqd_posture_rotation_v7_local.yaml",
+      "original_sha256": "963b5ad1ebf8cde2c8c7b0af31a9de61be4f0f4a96ecfaa921e241292faa0797",
+      "release_sha256": "963b5ad1ebf8cde2c8c7b0af31a9de61be4f0f4a96ecfaa921e241292faa0797",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_qd.yaml",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_qd.yaml",
+      "original_sha256": "fe9a85cc83b6344f938ef44e472cc9a767fa695a9d7d8c0989ded581a4c7e207",
+      "release_sha256": "fe9a85cc83b6344f938ef44e472cc9a767fa695a9d7d8c0989ded581a4c7e207",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_qd_posture_rotation_v7_local.yaml",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_qd_posture_rotation_v7_local.yaml",
+      "original_sha256": "c6d4112364a3e295367daa543742a6eff7834c9742ae49a530f8b063c3e4bb10",
+      "release_sha256": "c6d4112364a3e295367daa543742a6eff7834c9742ae49a530f8b063c3e4bb10",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/evaluator.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/evaluator.py",
+      "original_sha256": "64acb5b654569348982783452930d08ea3484e22827bbb56d9ec127b618c1c25",
+      "release_sha256": "64acb5b654569348982783452930d08ea3484e22827bbb56d9ec127b618c1c25",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/initial_program.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/initial_program.py",
+      "original_sha256": "ba8a3dfa489903453705f49f61e7412a0441e287f1537380e99a4c104a6101f3",
+      "release_sha256": "ba8a3dfa489903453705f49f61e7412a0441e287f1537380e99a4c104a6101f3",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/initial_program_official_competition_easy.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/initial_program_official_competition_easy.py",
+      "original_sha256": "b1a5f5ec9a07d086a71e71369780ce9b5a3dfaae47c3746008b73119336c9b75",
+      "release_sha256": "b1a5f5ec9a07d086a71e71369780ce9b5a3dfaae47c3746008b73119336c9b75",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/__init__.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/__init__.py",
+      "original_sha256": "4e7cc6d752f8e4dce2852027a356fe2553a79189b83f5a75fef1f05b2cc949c5",
+      "release_sha256": "4e7cc6d752f8e4dce2852027a356fe2553a79189b83f5a75fef1f05b2cc949c5",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/config.yaml",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/config.yaml",
+      "original_sha256": "c7a11f228c45c7e8606d898c7212f9232161aa700805a95f2d68c501ffe3673f",
+      "release_sha256": "4f7522f07f481c5b8778b00c00463ea71403100cd67dd46163d5eb780902d277",
+      "modified_in_release": true
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/config_improved.yaml",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/config_improved.yaml",
+      "original_sha256": "7df93a40e0db62a65b39383ef01c8b434367848fbc7ca92874a319ce747ba898",
+      "release_sha256": "c1ef9bb5fc1216679d5c9bfe2112cb5370ec4e72d25e54463b5f0ed69764b611",
+      "modified_in_release": true
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/environment.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/environment.py",
+      "original_sha256": "aac514e7115fca499d5e540bd5abc5f4265581d902123923d9eb12b625ef5673",
+      "release_sha256": "aac514e7115fca499d5e540bd5abc5f4265581d902123923d9eb12b625ef5673",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/export.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/export.py",
+      "original_sha256": "82e0539d199a1fd879a76884760e70e0cb4fb2688e2721b4cc131e076d56ba59",
+      "release_sha256": "82e0539d199a1fd879a76884760e70e0cb4fb2688e2721b4cc131e076d56ba59",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/networks.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/networks.py",
+      "original_sha256": "857330ad020b425a82b694e056828bb23bf77b599c77c91f31bd08e1a46a21b8",
+      "release_sha256": "857330ad020b425a82b694e056828bb23bf77b599c77c91f31bd08e1a46a21b8",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/ppo.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/ppo.py",
+      "original_sha256": "dce4ad2e20ed2a76e1153afecc076889f54cbbe55c3e07a487d04c836b4915aa",
+      "release_sha256": "dce4ad2e20ed2a76e1153afecc076889f54cbbe55c3e07a487d04c836b4915aa",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/tests/test_algorithms.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/tests/test_algorithms.py",
+      "original_sha256": "e5bd5906abbdc73afeb4ac40c9d85f630a243512c8a132c9e8eaac05186a0c2e",
+      "release_sha256": "e5bd5906abbdc73afeb4ac40c9d85f630a243512c8a132c9e8eaac05186a0c2e",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/tests/test_environment_integration.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/tests/test_environment_integration.py",
+      "original_sha256": "d917f7c191100d0de8d7f82e2f8b941373f4023f3d7fc8485687b52c453c5d80",
+      "release_sha256": "d917f7c191100d0de8d7f82e2f8b941373f4023f3d7fc8485687b52c453c5d80",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/train.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/train.py",
+      "original_sha256": "59012a09a826931a1d1bc1bcab7e43b9991d1bb3e695bc424ba28f01af46f616",
+      "release_sha256": "59012a09a826931a1d1bc1bcab7e43b9991d1bb3e695bc424ba28f01af46f616",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/tune.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/tune.py",
+      "original_sha256": "87f0b72631b14a245a5906acb976eb23275111b6946e8cf883465dc17574123d",
+      "release_sha256": "87f0b72631b14a245a5906acb976eb23275111b6946e8cf883465dc17574123d",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/value_decomposition.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/marl/value_decomposition.py",
+      "original_sha256": "2d236c2b2aebd131b17083380da0105974ad8405b377ea34b1b04db69d751288",
+      "release_sha256": "2d236c2b2aebd131b17083380da0105974ad8405b377ea34b1b04db69d751288",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/official_baselines.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/official_baselines.py",
+      "original_sha256": "466b47c037934de6947ae9e7e7adba0f05665d8e6a6807bcd2687b66aeef2028",
+      "release_sha256": "466b47c037934de6947ae9e7e7adba0f05665d8e6a6807bcd2687b66aeef2028",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/requirements.txt",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/requirements.txt",
+      "original_sha256": "6fe7ff46f7854036cebff6e7dc38672d3337d7b308e53f25e82197b4a0b88964",
+      "release_sha256": "6fe7ff46f7854036cebff6e7dc38672d3337d7b308e53f25e82197b4a0b88964",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/scoring.py",
+      "source": "QDEvolve/experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/scoring.py",
+      "original_sha256": "e7724febdc82a5751276f4abd6c665ec038327877b6702c9a5bfe9d19b2b6bd1",
+      "release_sha256": "e7724febdc82a5751276f4abd6c665ec038327877b6702c9a5bfe9d19b2b6bd1",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/AUTHORS",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/AUTHORS",
+      "original_sha256": "4a3d9b03e9a2a9efa77fbc70e0b7e5003f94e1f2a6a3b4a986081effaa69287f",
+      "release_sha256": "4a3d9b03e9a2a9efa77fbc70e0b7e5003f94e1f2a6a3b4a986081effaa69287f",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/LICENSE",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/LICENSE",
+      "original_sha256": "906a7831223f5f075a7549e8b269505967636896b3639f049dd82ccfe8d29470",
+      "release_sha256": "906a7831223f5f075a7549e8b269505967636896b3639f049dd82ccfe8d29470",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/SPDX.spdx",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/SPDX.spdx",
+      "original_sha256": "20663662ebf1d70ffa0ab337cf85729fe31ebded2b512d6e4b2b6077fdf490da",
+      "release_sha256": "20663662ebf1d70ffa0ab337cf85729fe31ebded2b512d6e4b2b6077fdf490da",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyproject.toml",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyproject.toml",
+      "original_sha256": "c57d84da22fa34bcb1959a56fec8db973929dfc0a5df1f87c07ddd9123255a25",
+      "release_sha256": "09317c3248b6beb295b6f97330885060e260600f72e5af864db5c9c2eb94b9c2",
+      "modified_in_release": true
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/__init__.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/__init__.py",
+      "original_sha256": "d6b463a88bc72b28d4989d818ddc27462f2a7331b9fa9b313234daa02c51db81",
+      "release_sha256": "d6b463a88bc72b28d4989d818ddc27462f2a7331b9fa9b313234daa02c51db81",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/_version.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/_version.py",
+      "original_sha256": "4f6226fa3bc647fbaaf498ba011c579a39b51dad8408ce3b06b22d6dbe0dac82",
+      "release_sha256": "4f6226fa3bc647fbaaf498ba011c579a39b51dad8408ce3b06b22d6dbe0dac82",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/__init__.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/__init__.py",
+      "original_sha256": "f764abfc59842dc5f303b62d37467f3d5069e75eb9eb171d349053355446c2f5",
+      "release_sha256": "f764abfc59842dc5f303b62d37467f3d5069e75eb9eb171d349053355446c2f5",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/base_attack.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/base_attack.py",
+      "original_sha256": "f986f674bebeadf5151f0a76a934d331e46e299b6f2784f3a8c1057cb270eec0",
+      "release_sha256": "f986f674bebeadf5151f0a76a934d331e46e299b6f2784f3a8c1057cb270eec0",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/base_combined.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/base_combined.py",
+      "original_sha256": "ff8e00cb6da41026f9be1e2361ad7a985f8a831d40c90d33abef79bd692d945b",
+      "release_sha256": "ff8e00cb6da41026f9be1e2361ad7a985f8a831d40c90d33abef79bd692d945b",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/base_defend.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/base_defend.py",
+      "original_sha256": "a0ccc5313626f1fe1df9757d22cb1fb1cd44b731053e98111bae516439bb4f49",
+      "release_sha256": "a0ccc5313626f1fe1df9757d22cb1fb1cd44b731053e98111bae516439bb4f49",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/base_policy.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/base_policy.py",
+      "original_sha256": "c270031450700697df1e1d32422676c4e81f1a879b910a48f0541ba72a5623a8",
+      "release_sha256": "c270031450700697df1e1d32422676c4e81f1a879b910a48f0541ba72a5623a8",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/base_policy_wrappers.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/base_policy_wrappers.py",
+      "original_sha256": "054a9952e97cdb6b3bbad7931ba63d0836f6085b25bba0a8bac660afdf50f83d",
+      "release_sha256": "054a9952e97cdb6b3bbad7931ba63d0836f6085b25bba0a8bac660afdf50f83d",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/deprecated/base.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/deprecated/base.py",
+      "original_sha256": "3cc22dcb3238de341e27fc2a8a0f322688705ff94d90e47397cb70942f960c6d",
+      "release_sha256": "3cc22dcb3238de341e27fc2a8a0f322688705ff94d90e47397cb70942f960c6d",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/deprecated/base_attack.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/deprecated/base_attack.py",
+      "original_sha256": "8ec2756d719b93b2b28af3c6b039efa83cac2303db61621eb524e4f1757a3bb9",
+      "release_sha256": "8ec2756d719b93b2b28af3c6b039efa83cac2303db61621eb524e4f1757a3bb9",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/deprecated/base_combined.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/deprecated/base_combined.py",
+      "original_sha256": "a04e93a436d5a2274282d431b7af5de3528a0f3629d64da36da4014e8cde0e00",
+      "release_sha256": "a04e93a436d5a2274282d431b7af5de3528a0f3629d64da36da4014e8cde0e00",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/deprecated/base_defend.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/deprecated/base_defend.py",
+      "original_sha256": "6813918f1e2e690147b3ac5ddd8a913cd17e855710911a0e0966fafa76bd98fa",
+      "release_sha256": "6813918f1e2e690147b3ac5ddd8a913cd17e855710911a0e0966fafa76bd98fa",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/env_waypoint_policy.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/env_waypoint_policy.py",
+      "original_sha256": "bf18fcc6f0b95fee59bfe6875509aef1f5cc4ccf291dc51634452e827de82aa3",
+      "release_sha256": "bf18fcc6f0b95fee59bfe6875509aef1f5cc4ccf291dc51634452e827de82aa3",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/key_agent.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/key_agent.py",
+      "original_sha256": "02535626896c79e76dc9542a6101778918061f4a1e3adf2c4a9c3cb0112c4ae1",
+      "release_sha256": "02535626896c79e76dc9542a6101778918061f4a1e3adf2c4a9c3cb0112c4ae1",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/rrt/rrt_star.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/rrt/rrt_star.py",
+      "original_sha256": "6e870b521854c9fb25ab1242cad6079e4a89a85e61f52b4ef462a91e09eb4eee",
+      "release_sha256": "6e870b521854c9fb25ab1242cad6079e4a89a85e61f52b4ef462a91e09eb4eee",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/rrt/utils.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/rrt/utils.py",
+      "original_sha256": "b371ebf6c5e2e7e9644777c078420c21fb2aea347968be1c163e06d19193d442",
+      "release_sha256": "b371ebf6c5e2e7e9644777c078420c21fb2aea347968be1c163e06d19193d442",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/utils.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/utils.py",
+      "original_sha256": "09c6fc7648726ac997c31e924b1913b303bf02c3f4ecbe9be875af9bd1205734",
+      "release_sha256": "09c6fc7648726ac997c31e924b1913b303bf02c3f4ecbe9be875af9bd1205734",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/base_policies/waypoint_policy.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/base_policies/waypoint_policy.py",
+      "original_sha256": "30785e9569f9baaa743166dc8bd4c3523ba28163f30d36e48258dc371c3f52fe",
+      "release_sha256": "30785e9569f9baaa743166dc8bd4c3523ba28163f30d36e48258dc371c3f52fe",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/config.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/config.py",
+      "original_sha256": "1bd91945ae56fc00452f0d2eaceb9859a771476857398e58f3fae697f3b1892b",
+      "release_sha256": "1bd91945ae56fc00452f0d2eaceb9859a771476857398e58f3fae697f3b1892b",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/dynamics/dynamics.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/dynamics/dynamics.py",
+      "original_sha256": "5eab7ee0124e749b43a53d9e5f8325a0709712a0fc985553d5d5b1fca342f0c8",
+      "release_sha256": "5eab7ee0124e749b43a53d9e5f8325a0709712a0fc985553d5d5b1fca342f0c8",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/dynamics/dynamics_registry.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/dynamics/dynamics_registry.py",
+      "original_sha256": "8144285688503de3b935b3bb1a8429f676e1ac76c34c5ee612b79de25acf3b87",
+      "release_sha256": "8144285688503de3b935b3bb1a8429f676e1ac76c34c5ee612b79de25acf3b87",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/dynamics/dynamics_utils.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/dynamics/dynamics_utils.py",
+      "original_sha256": "c6b7c7130fea68da71eacf8d950dece8819964b5bd50c6623ec7241fc853313b",
+      "release_sha256": "c6b7c7130fea68da71eacf8d950dece8819964b5bd50c6623ec7241fc853313b",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/envs/__init__.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/envs/__init__.py",
+      "original_sha256": "2080723745e4d86f030448c9b87468afa3be2cacebe63b553c813efee6a13cfe",
+      "release_sha256": "2080723745e4d86f030448c9b87468afa3be2cacebe63b553c813efee6a13cfe",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/envs/old_wrapper.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/envs/old_wrapper.py",
+      "original_sha256": "79995a2664dcbcf331b182b3b1f01000489c3ec6e7b1e3262a61194662c2078b",
+      "release_sha256": "79995a2664dcbcf331b182b3b1f01000489c3ec6e7b1e3262a61194662c2078b",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/envs/pyquaticus.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/envs/pyquaticus.py",
+      "original_sha256": "272423a530334ba6c81b4fcbeb0a777243a7fb1f0b52177dc7dc6153cfeecfe2",
+      "release_sha256": "272423a530334ba6c81b4fcbeb0a777243a7fb1f0b52177dc7dc6153cfeecfe2",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/envs/rllib_pettingzoo_wrapper.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/envs/rllib_pettingzoo_wrapper.py",
+      "original_sha256": "d194a8b38d11c4c29bd34f4a33917f2490c000b21b5edb23ac55c77c4ff42780",
+      "release_sha256": "d194a8b38d11c4c29bd34f4a33917f2490c000b21b5edb23ac55c77c4ff42780",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/moos_bridge/config.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/moos_bridge/config.py",
+      "original_sha256": "19c14b121c4cbe890272ce254188ed05bb36a3e217445711df8e33489afad075",
+      "release_sha256": "19c14b121c4cbe890272ce254188ed05bb36a3e217445711df8e33489afad075",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/moos_bridge/pyquaticus_moos_bridge.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/moos_bridge/pyquaticus_moos_bridge.py",
+      "original_sha256": "6da34a34240104eaf240ecc9e39278233cf6a3f45ee105e4e9c70b3209508fae",
+      "release_sha256": "6da34a34240104eaf240ecc9e39278233cf6a3f45ee105e4e9c70b3209508fae",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/moos_bridge/pyquaticus_moos_bridge_ext.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/moos_bridge/pyquaticus_moos_bridge_ext.py",
+      "original_sha256": "06392c405601633aefc07258de6f9ce75a81ed26d0eed71074e5970b4e63430a",
+      "release_sha256": "06392c405601633aefc07258de6f9ce75a81ed26d0eed71074e5970b4e63430a",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/pyquaticus_v0.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/pyquaticus_v0.py",
+      "original_sha256": "38fea42bf8df377b4538fbc9193b21b9135fe81a8eefe6485ef7b015bd1d05a0",
+      "release_sha256": "38fea42bf8df377b4538fbc9193b21b9135fe81a8eefe6485ef7b015bd1d05a0",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/structs.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/structs.py",
+      "original_sha256": "2c0cc89a8e3151388b1efd4f05d0d613c009a1b58ca6a017cdd2281328e3d3c6",
+      "release_sha256": "2c0cc89a8e3151388b1efd4f05d0d613c009a1b58ca6a017cdd2281328e3d3c6",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/utils/obs_utils.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/utils/obs_utils.py",
+      "original_sha256": "7007a95df643a51bd46399d210d27a67a87263b184e0e285201f0084aa49d4a0",
+      "release_sha256": "7007a95df643a51bd46399d210d27a67a87263b184e0e285201f0084aa49d4a0",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/utils/pid.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/utils/pid.py",
+      "original_sha256": "7c5021b024308764122d7efb5185b31d96d4ef5bfbd4942cf1658a78a97fa067",
+      "release_sha256": "7c5021b024308764122d7efb5185b31d96d4ef5bfbd4942cf1658a78a97fa067",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/utils/rewards.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/utils/rewards.py",
+      "original_sha256": "2ca27a7dc995bc5c548819fea2b1e91dae42603a7e393775fedc2993991a33f9",
+      "release_sha256": "2ca27a7dc995bc5c548819fea2b1e91dae42603a7e393775fedc2993991a33f9",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/pyquaticus/pyquaticus/utils/utils.py",
+      "source": "QDEvolve/experiments/mctf/pyquaticus/pyquaticus/utils/utils.py",
+      "original_sha256": "e70d6fe1b2016c608b80bd296cfb8d6d54c8c9c6bf4ad02dbfb1eb3334d8cd1c",
+      "release_sha256": "e70d6fe1b2016c608b80bd296cfb8d6d54c8c9c6bf4ad02dbfb1eb3334d8cd1c",
+      "modified_in_release": false
+    },
+    {
+      "path": "experiments/mctf/suite/ablation.py",
+      "source": "MCTFQDAblation/suite/ablation.py",
+      "original_sha256": "9cf3212a5a780673c3e4f2af9f3a911359eaf022b8c5f74474b0a131b02ae209",
+      "release_sha256": "32d13ea1c2b2f3da5c6a00965892bf3add6590e48d2366ad738e1d7bb8fa1af5",
+      "modified_in_release": true
+    },
+    {
+      "path": "experiments/mctf/suite/panel_games.py",
+      "source": "MCTFQDAblation/suite/ablation_panel.py (pure game helpers only)",
+      "original_sha256": "db205a461124a1e63c8f1dcd6e9fe4bcac77d885f355583edf0912e3152706cd",
+      "extracted_functions": [
+        "audit_rows",
+        "execute_tasks",
+        "official_tasks",
+        "play_task",
+        "seal_record",
+        "stats",
+        "task",
+        "verify_policy",
+        "views",
+        "worker_initialize",
+        "worker_play"
+      ],
+      "release_sha256": "ec482ac3c25f216dcce5aeadc7241e21c2fa5c92e3790d6750d690d2796de179",
+      "modified_in_release": true
+    }
+  ],
+  "contains_experiment_results": false,
+  "new_release_files": [
+    "experiments/mctf/paper.py",
+    "experiments/mctf/run.sh",
+    "experiments/mctf/suite/panel.py",
+    "experiments/mctf/test_panel_contract.py",
+    "experiments/mctf/pyquaticus/README.md"
+  ],
+  "portability_changes": [
+    "100-slot/30-Pilot paper defaults; all Qwen settings and four candidate training games",
+    "No-Pilot fixed-grid source; first-Refine historical curriculum; no-history disables roster and reevaluation",
+    "Portable tmux/interpreter paths and environment credentials",
+    "Validation-only representative selection and closed eight-method physical-game panel",
+    "PyQuaticus source-only build fallback version and complete namespace-subpackage discovery"
+  ]
+}

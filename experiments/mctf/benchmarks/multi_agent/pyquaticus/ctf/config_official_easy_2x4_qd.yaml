@@ -1,0 +1,180 @@
+# MCTF/PyQuaticus 3v3: QDEvolve from the official competition_easy seed.
+# Each candidate is evaluated in 2 seeds x 4 public official opponents = 8 games.
+# Usage:
+#   python -m skydiscover.cli initial_program_official_competition_easy.py evaluator.py \
+#     -c config_official_easy_2x4_qd.yaml -s multiagent_qd -i 100 -m <model> \
+#     -o outputs/mctf/official_easy_2x4/qd_2d3_pilot
+language: python
+diff_based_generation: true
+max_iterations: 100
+checkpoint_interval: 10
+max_solution_length: 60000
+llm:
+  api_base: https://api.openai.com/v1
+  models:
+    - name: "gpt-5"
+      weight: 1.0
+  max_tokens: 32000
+  timeout: 600
+search:
+  type: multiagent_qd
+  num_context_programs: 5
+  database:
+    num_islands: 3
+    population_size: 40
+    archive_size: 100
+    exploration_ratio: 0.1
+    exploitation_ratio: 0.60
+    elite_selection_ratio: 0.1
+    behavior_descriptor_space: mctf_pyquaticus_v2
+    behavior_descriptor_names: [attack_commitment, formation_spread]
+    behavior_descriptor_bins: 3
+    behavior_descriptor_ranges:
+      attack_commitment: [0.0, 1.0]
+      formation_spread: [0.0, 1.0]
+    behavior_descriptor_partition: pilot_quantile
+    behavior_descriptor_pilot_size: 20
+    behavior_descriptor_pilot_min_span_fraction: 0.05
+    exclude_pilot_from_search_budget: true
+    require_behavior_descriptors: true
+    include_global_best_context: true
+    niche_neighbor_context_radius: 1
+    niche_neighbor_sample_size: 1
+    global_best_parent_ratio: 0.15
+    force_global_best_context: false
+    quality_objectives:
+      - official_opponent_wins
+      - worst_opponent_capture_margin
+      - competition_capture_margin
+      - competition_grab_margin
+      - competition_dense_tiebreak
+    migration_interval: 10
+    migration_rate: 0.1
+    random_seed: 42
+prompt:
+  system_message: |
+    SETTING:
+    You are improving a competition-shaped policy for the Pyquaticus maritime Capture-the-Flag environment.
+
+    TASK:
+    Implement and optimize:
+      class solution:
+          def compute_action(self, agent_id, full_obs_normalized, full_obs, global_state): ...
+
+    EVALUATION MODE:
+    - Your policy controls the blue team.
+    - The team size is 3: blue agents are agent_0, agent_1, agent_2.
+    - The seed program is the public mixed-role competition_easy policy:
+      attacker/defender/attacker, using Aquaticus Field Point (AFP) labels.
+    - Every candidate is evaluated against all four public PyQuaticus/MCTF baselines:
+      NoOp, mixed-role competition_easy, mixed-role competition_medium, and heuristic_hard.
+    - With num_eval_episodes=2 and sample_size=4, one candidate plays exactly
+      2 x 4 = 8 games: every baseline once at each of seeds 42 and 43.
+    - The evolved file should remain usable as a Pyquaticus/MCTF simulation solution.py-style policy.
+
+    ACTION MODEL:
+    - Return one integer discrete action or an AFP label such as "SC", "CFX",
+      "PC", "CF", "PM", or "SM".
+    - AFP labels are accepted by PyQuaticus directly and are used by the seed.
+    - Pyquaticus discrete actions are 0..16:
+      speed 1.0 headings [180, 135, 90, 45, 0, -45, -90, -135],
+      speed 0.5 headings [180, 135, 90, 45, 0, -45, -90, -135],
+      and 16 is no-op.
+
+    ENVIRONMENT RULES AND CONFIGURATION:
+    - This benchmark uses Pyquaticus rules, not the old VMAS CTF approximation.
+    - Field bounds are 160m x 80m.
+    - Blue/red flag homes are Pyquaticus auto positions.
+    - The scrimmage line is Pyquaticus auto midpoint.
+    - catch_radius is 10m for flag pickup and tagging.
+    - flag_keepout is 3m, flag_radius is 2m, agent_radius is 2m.
+    - tagging_cooldown is 60s.
+    - tag_on_oob is true.
+    - dynamics is surveyor.
+    - max_score is 20 and max_time is 600s.
+
+    SCORING:
+    - Within each behavior niche, candidates are ranked lexicographically by:
+      official-opponent wins, worst-opponent capture margin, mean capture margin,
+      mean grab margin, then the dense tie-break.
+    - Captures and wins must be robust across the full public opponent set; do not
+      trade a loss against one opponent for a large score against another.
+    - Dense signals from tags, collisions, out-of-bounds safety, return pressure,
+      and risk control only break otherwise close results.
+
+    REQUIREMENTS:
+    - Keep the solution class and compute_action signature.
+    - Do not depend on files outside the submitted policy.
+    - Prefer deterministic logic.
+    - Return a finite valid action every call.
+evaluator:
+  timeout: 600
+  max_retries: 3
+  cascade_evaluation: false
+evaluated_role: blue
+team_size: 3
+num_agents: 3
+n_opponents: 3
+num_eval_episodes: 2
+seed: 42
+action_space: discrete
+max_rollout_steps:
+pass_unnormalized_global_state: true
+pyquaticus_config:
+  gps_env: false
+  env_bounds: [160.0, 80.0]
+  env_bounds_unit: m
+  blue_flag_home: auto
+  red_flag_home: auto
+  flag_homes_unit: m
+  scrimmage_coords: auto
+  scrimmage_coords_unit: m
+  agent_radius: 2.0
+  flag_radius: 2.0
+  flag_keepout: 3.0
+  catch_radius: 10.0
+  slip_radius: 10.0
+  n_circle_segments: 8
+  obstacles:
+  dynamics: surveyor
+  oob_speed_frac: 0.5
+  tau: 0.1
+  sim_speedup_factor: 4
+  default_init: true
+  on_sides_init: true
+  max_score: 20
+  max_time: 600.0
+  tagging_cooldown: 60.0
+  tag_on_collision: false
+  tag_on_oob: true
+  normalize_obs: true
+  normalize_state: false
+  lidar_obs: false
+  render_agent_ids: true
+  render_saving: false
+  suppress_numpy_warnings: true
+opponent_strategy_pool:
+  enabled: true
+  strategy_key: strategy_profile
+  sample_size: 4
+  sample_all: false
+  sample_with_replacement: false
+  use_for_default_baseline: true
+  use_for_baseline_override: true
+  seed_offset: 0
+  strategies:
+    - name: official_noop
+      baseline: noop
+      action_space: discrete
+    - name: official_competition_easy
+      baseline: mixed
+      mode: competition_easy
+      action_space: afp
+    - name: official_competition_medium
+      baseline: mixed
+      mode: competition_medium
+      action_space: continuous
+    - name: official_heuristic_hard
+      baseline: heuristic
+      mode: hard
+      action_space: continuous

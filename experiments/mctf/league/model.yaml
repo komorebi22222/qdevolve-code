@@ -1,0 +1,31 @@
+# Model/runtime settings only; no evolution outputs or policy checkpoints.
+base_config: benchmarks/multi_agent/pyquaticus/ctf/config_official_easy_2x4_adaptive_hqd_local.yaml
+overrides:
+  max_parallel_iterations: 1
+  checkpoint_interval: 10
+  checkpoint_pilot_every_candidate: true
+  max_consecutive_iteration_errors: 3
+  llm:
+    api_base: http://127.0.0.1:8001/v1
+    api_key: local-vllm
+    models:
+      - name: qwen3.6-27b
+        weight: 1.0
+    max_tokens: 16000
+    timeout: 1800
+    retries: 1
+    retry_delay: 10
+    reasoning_effort: null
+    temperature: 0.7
+    top_p: 0.95
+    request_metrics:
+      reasoning_start_token_id: 248068
+      reasoning_end_token_id: 248069
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: true
+      return_token_ids: true
+      top_k: 20
+      min_p: 0.0
+      presence_penalty: 0.0
+      repetition_penalty: 1.0

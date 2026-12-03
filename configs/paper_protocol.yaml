@@ -1,0 +1,268 @@
+# Normative paper settings only. Physical PDF pages are cited in each section.
+# No experimental outcomes or data are included. Executable domain presets may
+# add explicitly documented implementation defaults where the paper is silent.
+schema: qdevolve.paper_protocol.v1
+reference:
+  project_url: https://komorebi22222.github.io/qdevolve/
+  paper_url: https://komorebi22222.github.io/qdevolve/assets/paper.pdf?v=5c2a28549c1a
+  sha256: 5c2a28549c1a73fbb17a96608f88fa76b516be3293ed5dafdded015d676e8aba
+  pdf_pages: 19
+  page_numbering: physical_pdf_pages_starting_at_one
+
+generator:
+  source: "p13 B.1"
+  model: Qwen3.6-27B
+  enable_thinking: true
+  temperature: 0.7
+  top_p: 0.95
+
+methods:
+  source: "p6 5.1; p13 B.1"
+  cooperative: [qdevolve, adaevolve, openevolve, shinkaevolve]
+  competitive: [qdcoevolve, adaevolve, openevolve, shinkaevolve, ippo, mappo, vdn, qmix]
+  upstream_revisions:
+    openevolve: 411fb59
+    shinkaevolve: 9912af1
+  shinka_embedding: local_MiniLM
+
+proposal_budget:
+  source: "p6 5.1; p8 5.6; p13 B.3"
+  total: 100
+  pilot: 30
+  refine: 70
+  without_pilot: {pilot: 0, refine: 100}
+  pursuit_budget_per_role: true
+  repairs_within_proposal: true
+  failure_consumes_proposal: true
+  separately_counted: [initial_evaluation, calibration, opponent_refreshes, validation, final_testing]
+
+cooperative:
+  source: "p12 A.1/TableA1; p13 B.3"
+  tasks: [aggregation, flocking, shaping, encircling, crossing, coverage, exploration, pursuing, bridging, clustering]
+  agents: 10
+  horizon_steps: 300
+  observation_shape: [10, 61]
+  observation_features_per_agent:
+    self_state: 4
+    neighbor_slots: 9
+    features_per_neighbor: 5
+    lidar: 12
+  action_shape: [10, 2]
+  action_type: continuous_force
+  stable_agent_indices_public: true
+  private_state_or_split_ids_visible: false
+  task_conditions_and_contact_free_final_steps: 20
+  crossing_contact_free_whole_episode: true
+  training_scenes: 8
+  validation_scenes: 32
+  training_finalists: 5
+  held_out_test_scenes: 200
+  final_test_once_after_validation_selection: true
+  max_generation_tokens: 16000
+  task_average: macro_equal_weight
+  quality:
+    source: "p13 B.2; p14 C.1"
+    ordering: lexicographic
+    priorities: [success_count, worst_quality_bucket, mean_quality_bucket, safety_bucket, raw_mean_quality, raw_worst_quality]
+    bucket_precision: 0.01
+    safety: mean_contact_free_step_fraction
+  behavior:
+    source: "p14 C.1"
+    coordinates: [dispersion, motion_alignment, speed_heterogeneity, rotation]
+    dispersion_distance_scale: 2.5
+    speed_heterogeneity_scale: 0.5
+    average_over_training_episodes: true
+    retain_episode_std: true
+  refine:
+    source: "p5 4.3; p15 C.4"
+    cycle: [local_edit, local_edit, recombination, local_edit, less_tried_niche]
+    stagnation_proposals: 4
+    stagnation_replaces_second_local_edit_with_recombination: true
+    clean_restart_interval: 4
+    clean_restart_condition: "no representative raw_success>=0.999 OR task==crossing"
+    clean_restart_parent: initial_program
+    clean_restart_references: 0
+    reference_limit: 5
+    recombination_alternative_top_niches: 2
+
+archive:
+  source: "p5 4.2-4.3; p15 C.5; p16 TableA3"
+  descriptor_count: 2
+  grid_shape: [3, 3]
+  cells: 9
+  interior_quantiles: [0.3333333333333333, 0.6666666666666666]
+  freeze_coordinates_and_boundaries_during_refine: true
+  minimum_valid_pilot_records: 3
+  fallback_extends_budget: false
+  strict_quality_improvement_only: true
+  tie_keeps_incumbent: true
+  eligibility:
+    normalized_middle_width_min: 0.08
+    normalized_robust_span_min: 0.15
+    unique_fraction_min: 0.5
+    dominant_mass_max: 0.3
+    within_policy_std_to_middle_width_max: 0.5
+    occupied_cells_min: 7
+    absolute_pair_correlation_max: 0.8
+    distinct_semantic_families: true
+    value_grouping_decimal_places: 8
+  suitability:
+    formula: "(middle_width+robust_span)/range_width + unique_fraction + 1/(1+max(0,std_to_middle_width))"
+    degenerate_width_threshold: 1.0e-12
+    degenerate_std_to_width: 1.0e+12
+  pair_score:
+    formula: "1.5*occupied_cells/9 + normalized_entropy + max(0,distance_fidelity) + (1-absolute_pair_correlation) + 0.25*mean_suitability - 0.25*quality_correlation"
+    distance_normalization: quantile_0_1_and_robust_span
+
+pilot:
+  source: "p4 4.2; p14 C.2; p15-16 C.6"
+  style_count_per_suite: 12
+  style_selection: least_attempted_then_list_order
+  parent_preference: [initial_program, first_saved_pilot_program, earliest_stored_program]
+  reference_limit: 2
+  reference_selection: nearest_neighbor_behavioral_novelty_desc_then_discovery_then_id
+  references_exclude_parent: true
+  repair_reuses_parent_style_and_references: true
+
+competitive_evaluation:
+  source: "p6 5.1; p7-8 5.3-5.4; p13 A.2-A.3/B.3"
+  training_games_per_candidate: {qdcoevolve: 4, adaevolve: 4}
+  max_generation_tokens: {qdcoevolve: 16000, adaevolve: 32000}
+  validation_games: 24
+  pursuit_validation_selection_per_role: true
+  official:
+    rule_opponents: 4
+    roles_or_sides: 2
+    matched_randomized_scenes: 5
+    appearances_per_method: 40
+  crossplay:
+    method_pool_size: 8
+    self_play: false
+    other_method_opponents: 7
+    roles_or_sides: 2
+    matched_randomized_scenes: 3
+    appearances_per_method: 42
+    physical_games: 168
+    score_both_participants: true
+  pooled_appearances_per_method: 82
+  pooled_weighting: individual_games_equal_weight
+  points: {win: 1.0, draw: 0.5, loss: 0.0}
+  matched_initial_states: true
+
+competitive_search:
+  source: "p16 C.7-C.8"
+  refinement_parent_global_probability: 0.15
+  refinement_parent_top_group_conditional_probability: 0.75
+  refinement_parent_top_group_size: 4
+  reference_limit: 5
+  reevaluate_retained_policies_after_roster_change: true
+  history_adds_champion: true
+  history_additional_distinct_niche_representatives_max: 2
+  history_deduplicated_by_source: true
+
+pursuit_escape:
+  source: "p7 5.3; p13 B.1-B.2; p14 C.1; p16 C.8"
+  unified_environment_for_all_methods: true
+  separate_role_search: true
+  marl_team_environment_steps_per_role: 5000000
+  quality_priorities: [overall_win_rate, mean_winning_speed]
+  history_stage_boundaries_per_role: [30, 60, 90, 100]
+  roster:
+    opposite_role_rule_ids: [0, 2]
+    opposite_role_champion_count: 1
+    historical_challenger_count: 1
+    missing_challenger_rule_id: 1
+    fix_both_role_rosters_before_either_search: true
+    update_history_after_both_roles_finish: true
+  challenger:
+    weight_formula: "max(0.025, (1-win_rate_estimate)^2)"
+    floor_eta: 0.025
+    uniform_mixture_lambda: 0.0
+    estimate_scenes: 4
+  behavior_probes:
+    fixed_rule_opponents: 4
+    scenes: 2
+    independent_of_training_roster: true
+  behavior_coordinates: [route_side, turning, idle_fraction, tangential_motion]
+  additional_pursuer_behavior_coordinates: [formation_width, role_rotation]
+
+mctf:
+  source: "p13 A.3/B.2-B.3; p16 C.8"
+  simulator: PyQuaticus
+  agents_per_team: 3
+  arena_size: [160, 80]
+  horizon_simulated_seconds: 600
+  evolution_team: blue
+  red_test_execution: common_canonical_side_adapter
+  training_quality_priorities: [composite_score_win_count, worst_opponent_capture_margin, mean_capture_margin, grab_margin, dense_tiebreaker]
+  final_win_draw_criterion: capture_margin
+  pilot_rule_opponents: 4
+  refresh_before_first_refine: true
+  refresh_every_completed_refine_slots: 30
+  roster:
+    rotating_rules: 2
+    champion: 1
+    historical_challenger: 1
+    rules_fill_shortages: true
+    candidate_games_per_roster_member: 1
+    candidate_side: blue
+  challenger:
+    floor_eta: 0.0
+    uniform_mixture_lambda: 0.15
+    unobserved_estimate: 0.5
+    estimate_from: champion_against_preceding_roster
+    estimate_points: {win: 1.0, draw: 0.5, loss: 0.0}
+    zero_weight_fallback: uniform
+  behavior_remeasured_on_roster_change: true
+  fixed_opponent_qdevolve_keeps_official_roster: true
+  fixed_map_control:
+    initial_policy_calibration: true
+    predefined_calibration_policies: 19
+    search_proposals_after_calibration: 100
+
+ablations:
+  source: "p8-9 5.6/Tables4-6; p13 B.3"
+  cooperative:
+    full: {multi_metric_ranking: true, pilot: true}
+    without_mpe: {multi_metric_ranking: false, pilot: true}
+    without_pilot: {multi_metric_ranking: true, pilot: false}
+    without_both: {multi_metric_ranking: false, pilot: false}
+  competitive:
+    full: {multi_metric_ranking: true, pilot: true, history: true}
+    without_mpe: {multi_metric_ranking: false, pilot: true, history: true}
+    without_pilot: {multi_metric_ranking: true, pilot: false, history: true}
+    without_history: {multi_metric_ranking: true, pilot: true, history: false}
+  ranking_ablation_keeps_behavior_archive: true
+  without_history_removes_curriculum_and_reevaluation: true
+  competitive_opponents: same_four_rules_and_seven_main_baselines_as_full_method
+
+behavioral_analysis:
+  source: "p16-17 E/E.1"
+  suite: mctf
+  selected_policies: 8
+  side: blue
+  rule_opponents: 4
+  matched_randomized_scenes: 5
+  games_per_policy: 20
+  coordinate_range: [0, 1]
+  coordinates: [attack_commitment, formation_spread, coordinated_attack, defensive_anchoring, role_specialization, anchor_role_rotation]
+  anchor_role_rotation: normalized_entropy_of_rearmost_active_agent_identity
+  method_specific_rescaling: false
+  dimensionality_reduction: false
+
+implementation_defaults:
+  source: documented_separately_in_executable_domain_configs
+  values_are_not_claimed_as_paper_specifications: true
+
+unspecified_in_paper:
+  - concrete_random_seeds_and_split_seed_lists
+  - independent_search_seed_count
+  - pursuit_player_counts_horizon_and_physics_thresholds
+  - complete_marl_architecture_optimizer_action_and_reward_settings
+  - mctf_marl_training_environment_steps
+  - repair_attempt_limits
+  - all_predefined_fallback_descriptor_pairs
+  - minimum_span_constant
+  - competitive_openevolve_and_shinkaevolve_token_limits
+  - maximum_llm_context_length
+  - complete_dependency_package_versions

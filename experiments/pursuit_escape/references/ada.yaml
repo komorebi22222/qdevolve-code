@@ -1,0 +1,174 @@
+# AdaEvolve reference; role/task/training and validation panels are bound by configuration.py.
+# Paper: Qwen thinking; 100 proposals; 32,000 generated tokens.
+language: python
+diff_based_generation: true
+max_iterations: 100
+checkpoint_interval: 10
+max_solution_length: 60000
+llm:
+  api_base: http://127.0.0.1:8001/v1
+  models:
+    - name: "qwen3.6-27b"
+      weight: 1.0
+  max_tokens: 32000
+  temperature: 0.7
+  top_p: 0.95
+  timeout: 1800
+search:
+  type: adaevolve
+  num_context_programs: 5
+  database:
+    # Keep the population and starting island count aligned with QDEvolve.
+    population_size: 40
+    num_islands: 3
+    archive_size: 100
+    decay: 0.9
+    intensity_min: 0.15
+    intensity_max: 0.5
+    use_adaptive_search: true
+    use_ucb_selection: true
+    use_migration: true
+    use_unified_archive: true
+    migration_interval: 10
+    migration_count: 4
+    fitness_weight: 1.0
+    novelty_weight: 0.0
+    diversity_strategy: code
+    use_dynamic_islands: true
+    max_islands: 5
+    spawn_productivity_threshold: 0.015
+    spawn_cooldown_iterations: 30
+    use_paradigm_breakthrough: true
+    paradigm_window_size: 10
+    paradigm_improvement_threshold: 0.12
+    paradigm_max_uses: 2
+    paradigm_num_to_generate: 3
+    paradigm_max_tried: 10
+    enable_error_retry: true
+    max_error_retries: 2
+prompt:
+  system_message: |
+    SETTING:
+    You are improving a competition-shaped policy for the Pyquaticus maritime Capture-the-Flag environment.
+
+    TASK:
+    Implement and optimize:
+      class solution:
+          def compute_action(self, agent_id, full_obs_normalized, full_obs, global_state): ...
+
+    EVALUATION MODE:
+    - Your policy controls the blue team.
+    - The team size is 3: blue agents are agent_0, agent_1, agent_2.
+    - The seed program is the public mixed-role competition_easy policy:
+      attacker/defender/attacker, using Aquaticus Field Point (AFP) labels.
+    - Every candidate is evaluated against all four public PyQuaticus/MCTF baselines:
+      NoOp, mixed-role competition_easy, mixed-role competition_medium, and heuristic_hard.
+    - With num_eval_episodes=2 and sample_size=4, one candidate plays exactly
+      2 x 4 = 8 games: every baseline once at each of seeds 42 and 43.
+    - The evolved file should remain usable as a Pyquaticus/MCTF simulation solution.py-style policy.
+
+    ACTION MODEL:
+    - Return one integer discrete action or an AFP label such as "SC", "CFX",
+      "PC", "CF", "PM", or "SM".
+    - AFP labels are accepted by PyQuaticus directly and are used by the seed.
+    - Pyquaticus discrete actions are 0..16:
+      speed 1.0 headings [180, 135, 90, 45, 0, -45, -90, -135],
+      speed 0.5 headings [180, 135, 90, 45, 0, -45, -90, -135],
+      and 16 is no-op.
+
+    ENVIRONMENT RULES AND CONFIGURATION:
+    - This benchmark uses Pyquaticus rules, not the old VMAS CTF approximation.
+    - Field bounds are 160m x 80m.
+    - Blue/red flag homes are Pyquaticus auto positions.
+    - The scrimmage line is Pyquaticus auto midpoint.
+    - catch_radius is 10m for flag pickup and tagging.
+    - flag_keepout is 3m, flag_radius is 2m, agent_radius is 2m.
+    - tagging_cooldown is 60s.
+    - tag_on_oob is true.
+    - dynamics is surveyor.
+    - max_score is 20 and max_time is 600s.
+
+    SCORING:
+    - Captures dominate.
+    - Then grabs.
+    - Then fewer collisions.
+    - Dense tie-breaks from tags, out-of-bounds safety, return pressure, and risk control are intentionally tiny.
+
+    REQUIREMENTS:
+    - Keep the solution class and compute_action signature.
+    - Do not depend on files outside the submitted policy.
+    - Prefer deterministic logic.
+    - Return a finite valid action every call.
+evaluator:
+  temperature: 0.7
+  top_p: 0.95
+  timeout: 1800
+  max_retries: 3
+  cascade_evaluation: false
+evaluated_role: blue
+team_size: 3
+num_agents: 3
+n_opponents: 3
+num_eval_episodes: 2
+seed: 42
+action_space: discrete
+max_rollout_steps:
+pass_unnormalized_global_state: true
+pyquaticus_config:
+  gps_env: false
+  env_bounds: [160.0, 80.0]
+  env_bounds_unit: m
+  blue_flag_home: auto
+  red_flag_home: auto
+  flag_homes_unit: m
+  scrimmage_coords: auto
+  scrimmage_coords_unit: m
+  agent_radius: 2.0
+  flag_radius: 2.0
+  flag_keepout: 3.0
+  catch_radius: 10.0
+  slip_radius: 10.0
+  n_circle_segments: 8
+  obstacles:
+  dynamics: surveyor
+  oob_speed_frac: 0.5
+  tau: 0.1
+  sim_speedup_factor: 4
+  default_init: true
+  on_sides_init: true
+  max_score: 20
+  max_time: 600.0
+  tagging_cooldown: 60.0
+  tag_on_collision: false
+  tag_on_oob: true
+  normalize_obs: true
+  normalize_state: false
+  lidar_obs: false
+  render_agent_ids: true
+  render_saving: false
+  suppress_numpy_warnings: true
+opponent_strategy_pool:
+  enabled: true
+  strategy_key: strategy_profile
+  sample_size: 4
+  sample_all: false
+  sample_with_replacement: false
+  use_for_default_baseline: true
+  use_for_baseline_override: true
+  seed_offset: 0
+  strategies:
+    - name: official_noop
+      baseline: noop
+      action_space: discrete
+    - name: official_competition_easy
+      baseline: mixed
+      mode: competition_easy
+      action_space: afp
+    - name: official_competition_medium
+      baseline: mixed
+      mode: competition_medium
+      action_space: continuous
+    - name: official_heuristic_hard
+      baseline: heuristic
+      mode: hard
+      action_space: continuous

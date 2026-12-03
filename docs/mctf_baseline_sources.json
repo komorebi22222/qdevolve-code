@@ -1,0 +1,119 @@
+{
+  "schema": "qdevolve.mctf_native_baseline_sources.v1",
+  "scope": "source provenance only; no experiment records",
+  "paper": {
+    "project_url": "https://komorebi22222.github.io/qdevolve/",
+    "pdf_url": "https://komorebi22222.github.io/qdevolve/assets/paper.pdf?v=5c2a28549c1a",
+    "sha256": "5c2a28549c1a73fbb17a96608f88fa76b516be3293ed5dafdded015d676e8aba",
+    "baseline_revision_source": "physical PDF page13 AppendixB.1"
+  },
+  "upstream": [
+    {
+      "name": "OpenEvolve",
+      "repository": "https://github.com/algorithmicsuperintelligence/openevolve",
+      "commit": "411fb59c886c18704caaffb611e17cf9e7d824d2",
+      "license": "Apache-2.0",
+      "distribution": "openevolve",
+      "delivery": "external VCS-pinned dependency"
+    },
+    {
+      "name": "ShinkaEvolve",
+      "repository": "https://github.com/SakanaAI/ShinkaEvolve",
+      "commit": "9912af12d423504b8d580f4179fd15f5f88b8c50",
+      "license": "Apache-2.0",
+      "distribution": "shinka-evolve",
+      "delivery": "external VCS-pinned dependency"
+    }
+  ],
+  "adaptation_changes": [
+    "Restricted original multi-domain adapters to MCTF only; AlphaEvolve excluded",
+    "Worker imports the same evaluator and PyQuaticus as the MCTF domain; no snapshot duplicate",
+    "Four blue fixed-start training games at environment seed42",
+    "Twenty-four randomized validation games on three scenes and both sides",
+    "Validation-only finalizer freezes source SHA and never opens final testing",
+    "All runtime locations are supplied through arguments/environment or resolved relative to domain root",
+    "Common thinking-enabled Qwen transport and local MiniLM embedding gateway",
+    "Upstream native search procedures are dependencies and are not copied or modified here"
+  ],
+  "initial_program": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/initial_program_official_competition_easy.py",
+  "evaluator": "experiments/mctf/benchmarks/multi_agent/pyquaticus/ctf/evaluator.py",
+  "validation": "syntax, imports, preparation/configuration checks and synthetic deferred-finalization/panel contract regression only; no LLM requests or simulator games",
+  "files": [
+    {
+      "path": "experiments/mctf/native_baselines/__init__.py",
+      "sha256": "2f9fb11361fa09d81652fa2cc0657174f9a6815d7e0c3f87db6f11331f7febb7",
+      "adapter_origin": "EvolveBaselines/baselines/__init__.py",
+      "source_sha256": "28b921adcf493b0406905658364f30e22ec4d9355804f6f291c35e5856cf921b"
+    },
+    {
+      "path": "experiments/mctf/native_baselines/__main__.py",
+      "sha256": "9386694c38adcf7a1256a7360ea2de0abdf0760357fc4934374bdc73d656ead4",
+      "adapter_origin": "EvolveBaselines/baselines/__main__.py",
+      "source_sha256": "fc28575cff35ddf8da19263baab7e17318e2dd99c5a634d3e8252ac7ac9b6835"
+    },
+    {
+      "path": "experiments/mctf/native_baselines/cli.py",
+      "sha256": "6d607ab5573ef53f797b6b1afbc7367b5efb4d33fcf49ae0326226b8c6bb3aa4",
+      "adapter_origin": "EvolveBaselines/baselines/cli.py",
+      "source_sha256": "cbf74e4aa644e021aed15c371ba1e92331d08de425627dc17c5c2af6a393911b"
+    },
+    {
+      "path": "experiments/mctf/native_baselines/dependencies.py",
+      "sha256": "8e6b12fb1c697521fb29b2204ad02c60894d0eae2dc92bc52fd7a97c3ca7dea4",
+      "adapter_origin": "new release-specific dependency verification or requirements"
+    },
+    {
+      "path": "experiments/mctf/native_baselines/engines.py",
+      "sha256": "71783baba3c79400d1ecbedbd56e42568d5679a0814ff9feb3b32008b1c70dfe",
+      "adapter_origin": "EvolveBaselines/baselines/engines.py",
+      "source_sha256": "02af14d0160c5c90d6c52dc06dd9bca3c88bf56c37ee4677c2e2db77c9cdc6cc"
+    },
+    {
+      "path": "experiments/mctf/native_baselines/evaluation.py",
+      "sha256": "dc0879b71f2181a5667e93b70756ae4006c3d53b32d61f6d7a6ee256e765bc5e",
+      "adapter_origin": "EvolveBaselines/baselines/evaluation.py",
+      "source_sha256": "2a4df16ca9f5c65a7ad3e7c89c04ec554a3741d26f1d8cf8f5e995e8393ac592"
+    },
+    {
+      "path": "experiments/mctf/native_baselines/gateway.py",
+      "sha256": "f8013041dc49fd5712734a05aea3580973fcea58cd6898ec25eb2235808b319c",
+      "adapter_origin": "EvolveBaselines/baselines/gateway.py",
+      "source_sha256": "8e655f5032c44757fe220f0464ce2b13889bea4d13a69d26dd89b29a4a08e089"
+    },
+    {
+      "path": "experiments/mctf/native_baselines/native_evaluator.py",
+      "sha256": "3c3ad416dfc5decb59d4ea1d3d89836752eeeca56c411512fa6138f01be2ec10",
+      "adapter_origin": "EvolveBaselines/baselines/native_evaluator.py",
+      "source_sha256": "259b66647ac4cae58a0c604961374a936ddecc3c703512402d17a8c6c705116b"
+    },
+    {
+      "path": "experiments/mctf/native_baselines/protocol.py",
+      "sha256": "14d881d752e5c3f0971bd56e9c6f8418034780d1e772c988f6d40fea1179f53f",
+      "adapter_origin": "EvolveBaselines/baselines/protocol.py",
+      "source_sha256": "5c1a2370cd90bc4df5bb7d2cb8f35098bcf0cbcd99571d0314f45c5b83ac68df"
+    },
+    {
+      "path": "experiments/mctf/native_baselines/requirements-native.txt",
+      "sha256": "e0e679463dd711b54a537717b21d1e7992e454ae2cc34353048458c9c76932e2",
+      "adapter_origin": "new release-specific dependency verification or requirements"
+    },
+    {
+      "path": "experiments/mctf/native_baselines/storage.py",
+      "sha256": "eae6846ac40c85d44c5157c122268716a0a4405a588c253a2d54d80b9c5ae418",
+      "adapter_origin": "EvolveBaselines/baselines/storage.py",
+      "source_sha256": "eae6846ac40c85d44c5157c122268716a0a4405a588c253a2d54d80b9c5ae418"
+    },
+    {
+      "path": "experiments/mctf/native_baselines/tasks.py",
+      "sha256": "fcab3301a930f79fed40cc1651c4976b968603b495ba3de48863ce79c4fb27b6",
+      "adapter_origin": "EvolveBaselines/baselines/tasks.py",
+      "source_sha256": "7309a9cdc9d3faab8995211f9784e18267ae9d2992d1aa3e801e445ca60a91e1"
+    },
+    {
+      "path": "experiments/mctf/native_baselines/worker.py",
+      "sha256": "c2ff324623f0c19740315f543a8045bc3189d60adf5729e5eb23fbd2cf250238",
+      "adapter_origin": "EvolveBaselines/baselines/worker.py",
+      "source_sha256": "e1fdc7c0d30c7f7f48ab460218858ba74f0722901020ebf364802956ad760505"
+    }
+  ]
+}

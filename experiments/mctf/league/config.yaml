@@ -1,0 +1,24 @@
+# Single learner, built-in initial code, no external evolved policies.
+base_profile: league/model.yaml
+initial_program: benchmarks/multi_agent/pyquaticus/ctf/initial_program.py
+evolution_seed: 42
+epochs: 6
+pilot_size: 60
+pilot_attempt_limit: 180
+main_iterations: 30
+max_consecutive_errors: 3
+history_slots: 3
+history_candidates: 32
+pfsp_uniform_mix: 0.15
+official_weight: 0.50
+recent_self_weight: 0.25
+official_points_tolerance: 0.05
+official_margin_tolerance: 0.50
+breeding_carry: 12
+publish_count: 3
+match_workers: 4
+match_timeout: 900
+train_seeds: [42001, 42002]
+validation_seeds: [52001, 52002, 52003, 52004, 52005]
+randomize_initial_positions: true
+llm_overrides: {}

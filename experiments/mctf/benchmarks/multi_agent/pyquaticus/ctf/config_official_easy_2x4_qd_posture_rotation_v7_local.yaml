@@ -1,0 +1,191 @@
+# MCTF QD stable baseline: calibrated posture x anchor-rotation 3x3 grid.
+# The 20-policy pilot freezes the grid before 100 formal local-OSS iterations.
+# Calibration policies are retained for audit but excluded from formal search.
+language: python
+diff_based_generation: true
+max_iterations: 100
+checkpoint_interval: 10
+max_solution_length: 60000
+llm:
+  api_base: http://127.0.0.1:8001/v1
+  models:
+  - name: gpt_oss
+    weight: 1.0
+  max_tokens: 16000
+  timeout: 600
+  api_key: local-vllm
+  reasoning_effort: low
+  temperature: 0.7
+search:
+  type: multiagent_qd
+  num_context_programs: 5
+  database:
+    num_islands: 3
+    population_size: 40
+    archive_size: 100
+    exploration_ratio: 0.1
+    exploitation_ratio: 0.6
+    elite_selection_ratio: 0.1
+    behavior_descriptor_space: mctf_posture_rotation_v7
+    behavior_descriptor_names:
+    - team_forward_depth
+    - anchor_role_rotation
+    behavior_descriptor_bins: 3
+    behavior_descriptor_ranges:
+      team_forward_depth:
+      - 0.0
+      - 1.0
+      anchor_role_rotation:
+      - 0.0
+      - 1.0
+    behavior_descriptor_partition: pilot_quantile
+    behavior_descriptor_pilot_size: 20
+    behavior_descriptor_pilot_min_span_fraction: 0.05
+    exclude_pilot_from_search_budget: true
+    require_behavior_descriptors: true
+    include_global_best_context: true
+    niche_neighbor_context_radius: 1
+    niche_neighbor_sample_size: 1
+    global_best_parent_ratio: 0.15
+    force_global_best_context: false
+    quality_objectives:
+    - official_opponent_wins
+    - worst_opponent_capture_margin
+    - competition_capture_margin
+    - competition_grab_margin
+    - competition_dense_tiebreak
+    migration_interval: 10
+    migration_rate: 0.1
+    random_seed: 42
+    behavior_descriptor_pilot_targets: []
+    behavior_descriptor_pilot_target_ranges: []
+    behavior_descriptor_pilot_seed_program_paths:
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_fixed_v1.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_partial_v1.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_rotating_v1.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_partial_v1.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_rotating_v1.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_fixed_v1.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_rotating_v1.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_fixed_v1.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_partial_v1.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_partial_v2.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_rotating_v2.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_fixed_v2.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_rotating_v2.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_fixed_v2.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/midfield_partial_v2.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_fixed_v2.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_partial_v2.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/forward_rotating_v2.py
+    - benchmarks/multi_agent/pyquaticus/ctf/calibration/posture_rotation_v1/home_fixed_v3.py
+    behavior_descriptor_pilot_seed_max_parallel_evaluations: 6
+    behavior_descriptor_pilot_seed_require_complete: true
+    behavior_descriptor_pilot_seed_retain_in_search: false
+    behavior_descriptor_pilot_parent_mode: initial
+prompt:
+  system_message: "SETTING:\nYou are improving a competition-shaped policy for the Pyquaticus maritime\
+    \ Capture-the-Flag environment.\n\nTASK:\nImplement and optimize:\n  class solution:\n      def compute_action(self,\
+    \ agent_id, full_obs_normalized, full_obs, global_state): ...\n\nEVALUATION MODE:\n- Your policy controls\
+    \ the blue team.\n- The team size is 3: blue agents are agent_0, agent_1, agent_2.\n- The seed program\
+    \ is the public mixed-role competition_easy policy:\n  attacker/defender/attacker, using Aquaticus\
+    \ Field Point (AFP) labels.\n- Every candidate is evaluated against all four public PyQuaticus/MCTF\
+    \ baselines:\n  NoOp, mixed-role competition_easy, mixed-role competition_medium, and heuristic_hard.\n\
+    - With num_eval_episodes=1 and sample_size=4, one candidate plays exactly\n  4 games: every baseline\
+    \ once at seed 42.\n- The evolved file should remain usable as a Pyquaticus/MCTF simulation solution.py-style\
+    \ policy.\n\nACTION MODEL:\n- Return one integer discrete action or an AFP label such as \"SC\", \"\
+    CFX\",\n  \"PC\", \"CF\", \"PM\", or \"SM\".\n- AFP labels are accepted by PyQuaticus directly and\
+    \ are used by the seed.\n- Pyquaticus discrete actions are 0..16:\n  speed 1.0 headings [180, 135,\
+    \ 90, 45, 0, -45, -90, -135],\n  speed 0.5 headings [180, 135, 90, 45, 0, -45, -90, -135],\n  and\
+    \ 16 is no-op.\n\nENVIRONMENT RULES AND CONFIGURATION:\n- This benchmark uses Pyquaticus rules, not\
+    \ the old VMAS CTF approximation.\n- Field bounds are 160m x 80m.\n- Blue/red flag homes are Pyquaticus\
+    \ auto positions.\n- The scrimmage line is Pyquaticus auto midpoint.\n- catch_radius is 10m for flag\
+    \ pickup and tagging.\n- flag_keepout is 3m, flag_radius is 2m, agent_radius is 2m.\n- tagging_cooldown\
+    \ is 60s.\n- tag_on_oob is true.\n- dynamics is surveyor.\n- max_score is 20 and max_time is 600s.\n\
+    \nSCORING:\n- Within each behavior niche, candidates are ranked lexicographically by:\n  official-opponent\
+    \ wins, worst-opponent capture margin, mean capture margin,\n  mean grab margin, then the dense tie-break.\n\
+    - Captures and wins must be robust across the full public opponent set; do not\n  trade a loss against\
+    \ one opponent for a large score against another.\n- Dense signals from tags, collisions, out-of-bounds\
+    \ safety, return pressure,\n  and risk control only break otherwise close results.\n\nREQUIREMENTS:\n\
+    - Keep the solution class and compute_action signature.\n- Do not depend on files outside the submitted\
+    \ policy.\n- Prefer deterministic logic.\n- Return a finite valid action every call.\n\n\nBEHAVIORAL\
+    \ EXPLORATION FOR THE PILOT:\n- Explore structurally different but valid team organizations, not only\
+    \ small numeric\n  threshold changes.\n- Valid alternatives include zero to three attackers, fixed\
+    \ or rotating defenders,\n  synchronized or staggered incursions, and reactive role reassignment.\n\
+    - Keep each candidate deterministic and competition-capable; behavior diversity does\n  not override\
+    \ the robust quality objectives.\n\nACTIVE BEHAVIOR DESCRIPTORS:\n- team_forward_depth is the active\
+    \ team's mean progress from its own flag toward the enemy flag; anchor_role_rotation is the normalized\
+    \ entropy of which agent is the team's rearmost active anchor over time.\n"
+evaluator:
+  timeout: 600
+  max_retries: 3
+  cascade_evaluation: false
+evaluated_role: blue
+team_size: 3
+num_agents: 3
+n_opponents: 3
+num_eval_episodes: 1
+seed: 42
+action_space: discrete
+max_rollout_steps: null
+pass_unnormalized_global_state: true
+pyquaticus_config:
+  gps_env: false
+  env_bounds:
+  - 160.0
+  - 80.0
+  env_bounds_unit: m
+  blue_flag_home: auto
+  red_flag_home: auto
+  flag_homes_unit: m
+  scrimmage_coords: auto
+  scrimmage_coords_unit: m
+  agent_radius: 2.0
+  flag_radius: 2.0
+  flag_keepout: 3.0
+  catch_radius: 10.0
+  slip_radius: 10.0
+  n_circle_segments: 8
+  obstacles: null
+  dynamics: surveyor
+  oob_speed_frac: 0.5
+  tau: 0.1
+  sim_speedup_factor: 4
+  default_init: true
+  on_sides_init: true
+  max_score: 20
+  max_time: 600.0
+  tagging_cooldown: 60.0
+  tag_on_collision: false
+  tag_on_oob: true
+  normalize_obs: true
+  normalize_state: false
+  lidar_obs: false
+  render_agent_ids: true
+  render_saving: false
+  suppress_numpy_warnings: true
+opponent_strategy_pool:
+  enabled: true
+  strategy_key: strategy_profile
+  sample_size: 4
+  sample_all: false
+  sample_with_replacement: false
+  use_for_default_baseline: true
+  use_for_baseline_override: true
+  seed_offset: 0
+  strategies:
+  - name: official_noop
+    baseline: noop
+    action_space: discrete
+  - name: official_competition_easy
+    baseline: mixed
+    mode: competition_easy
+    action_space: afp
+  - name: official_competition_medium
+    baseline: mixed
+    mode: competition_medium
+    action_space: continuous
+  - name: official_heuristic_hard
+    baseline: heuristic
+    mode: hard
+    action_space: continuous

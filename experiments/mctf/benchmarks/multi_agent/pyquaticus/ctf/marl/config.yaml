@@ -1,0 +1,84 @@
+algorithm: mappo
+seed: 42
+train_role: blue
+action_mode: discrete
+benchmark_config: ../../../../../controlled_coevo/reference_qwen.yaml
+output_dir: null
+total_env_steps: 1000000
+device: auto
+torch_threads: 1
+max_episode_steps: null
+checkpoint_interval: 50000
+log_interval: 1000
+environment:
+  action_repeat: 1
+  afp_action_labels: null
+  opponent_curriculum:
+    enabled: false
+    stages: []
+reward:
+  capture: 10.0
+  grab: 1.0
+  tag: 0.1
+  collision: 0.05
+  out_of_bounds: 0.1
+  potential: 0.2
+  tactical_potential: 0.0
+  potential_gamma: 0.99
+  clip: 20.0
+evaluation:
+  enabled: true
+  interval: 50000
+  num_seeds: 2
+  seed_start: 10000
+  max_episode_steps: null
+ppo:
+  hidden_sizes:
+  - 128
+  - 128
+  learning_rate: 0.0003
+  learning_rate_end: null
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  value_coefficient: 0.5
+  entropy_coefficient: 0.01
+  entropy_coefficient_end: null
+  max_grad_norm: 0.5
+  update_epochs: 10
+  minibatch_size: 256
+  rollout_steps: 2048
+  target_kl: null
+value_decomposition:
+  hidden_sizes:
+  - 128
+  - 128
+  learning_rate: 0.0005
+  learning_rate_end: null
+  gamma: 0.99
+  batch_size: 256
+  replay_size: 100000
+  learning_starts: 5000
+  train_frequency: 1
+  updates_per_step: 1
+  target_update_interval: 200
+  max_grad_norm: 10.0
+  mixer_embed_dim: 32
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_steps: 200000
+imitation:
+  enabled: false
+  decision_steps: 1000
+  dagger_rounds: 0
+  epochs: 10
+  batch_size: 512
+  learning_rate: 0.001
+  opponent_indices:
+  - 0
+  - 1
+  evaluate_after: true
+  expert:
+    baseline: mixed
+    mode: competition_easy
+    action_space: afp

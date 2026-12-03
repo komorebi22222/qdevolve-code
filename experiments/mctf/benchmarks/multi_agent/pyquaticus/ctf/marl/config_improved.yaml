@@ -1,0 +1,108 @@
+algorithm: mappo
+seed: 42
+train_role: blue
+action_mode: afp
+benchmark_config: ../../../../../controlled_coevo/reference_qwen.yaml
+output_dir: null
+total_env_steps: 200000
+device: auto
+torch_threads: 1
+max_episode_steps: null
+checkpoint_interval: 25000
+log_interval: 1000
+environment:
+  action_repeat: 25
+  afp_action_labels:
+  - SC
+  - CFX
+  - PC
+  - CF
+  - PM
+  - SM
+  opponent_curriculum:
+    enabled: true
+    stages:
+    - until_fraction: 0.1
+      weights:
+        official_noop: 0.8
+        official_competition_easy: 0.2
+    - until_fraction: 0.35
+      weights:
+        official_noop: 0.3
+        official_competition_easy: 0.7
+    - until_fraction: 0.65
+      weights:
+        official_competition_easy: 0.5
+        official_competition_medium: 0.35
+        official_heuristic_hard: 0.15
+    - until_fraction: 1.0
+      weights:
+        official_competition_easy: 0.3
+        official_competition_medium: 0.35
+        official_heuristic_hard: 0.35
+reward:
+  capture: 20.0
+  grab: 2.0
+  tag: 0.2
+  collision: 0.1
+  out_of_bounds: 0.2
+  potential: 0.0
+  tactical_potential: 2.0
+  potential_gamma: 1.0
+  clip: 50.0
+evaluation:
+  enabled: true
+  interval: 10000
+  num_seeds: 2
+  seed_start: 10000
+  max_episode_steps: null
+ppo:
+  hidden_sizes:
+  - 256
+  - 256
+  learning_rate: 0.0003
+  learning_rate_end: 3.0e-05
+  gamma: 0.995
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  value_coefficient: 0.5
+  entropy_coefficient: 0.003
+  entropy_coefficient_end: 0.0003
+  max_grad_norm: 0.5
+  update_epochs: 5
+  minibatch_size: 512
+  rollout_steps: 1024
+  target_kl: 0.015
+value_decomposition:
+  hidden_sizes:
+  - 256
+  - 256
+  learning_rate: 0.0003
+  learning_rate_end: 3.0e-05
+  gamma: 0.995
+  batch_size: 512
+  replay_size: 200000
+  learning_starts: 2000
+  train_frequency: 1
+  updates_per_step: 1
+  target_update_interval: 2000
+  max_grad_norm: 10.0
+  mixer_embed_dim: 64
+  epsilon_start: 0.3
+  epsilon_end: 0.02
+  epsilon_decay_steps: 150000
+imitation:
+  enabled: true
+  decision_steps: 1000
+  dagger_rounds: 2
+  epochs: 30
+  batch_size: 512
+  learning_rate: 0.001
+  opponent_indices:
+  - 0
+  - 1
+  evaluate_after: true
+  expert:
+    baseline: mixed
+    mode: competition_easy
+    action_space: afp

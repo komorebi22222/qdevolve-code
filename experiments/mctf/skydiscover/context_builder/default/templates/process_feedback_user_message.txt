@@ -1,0 +1,85 @@
+Analyze one completed optimization iteration using the provided evidence.
+
+GOAL
+Produce a concise, evidence-grounded process feedback summary for one completed iteration.
+Prefer uncertainty-aware wording unless the evidence is directly conclusive.
+
+EVIDENCE POLICY
+- Prioritize evidence in this order:
+  1) trajectory/process traces in artifacts
+  2) aggregate metrics
+  3) current program code
+- Treat code as contextual support only, not as primary evidence for behavioral diagnosis.
+- Use program code only to interpret already observed behavior; do not infer unobserved behavior from code alone.
+- If trajectory/process evidence is missing, state that explicitly in `unknowns`.
+
+MECHANISM CONSTRAINTS
+- Do not assert controller-internal priority, force dominance, gain imbalance, or hidden mechanisms unless directly supported by trace-level balance/control-term evidence.
+- If a mechanism claim depends on a relative relationship (e.g. X too low relative to Y, A dominates B), the evidence must directly support that relationship. Otherwise rewrite it into a weaker behavior-level mechanism form.
+- If evidence supports descriptive diagnosis but not a testable mechanism explanation, return an empty `hypotheses` list.
+
+OUTPUT POLICY
+- Keep `observations`, `diagnosis`, `hypotheses`, and `task_feedback` separated.
+- `observations`: 2-4 direct evidence statements only; no causal language.
+- `supported_diagnosis`: concise behavior-level summaries directly supported by evidence.
+- `not_supported_yet`: unverified mechanism claims or plausible but unsupported explanations.
+- `hypotheses`: at most 2. Each must be a testable mechanism statement, not a change proposal.
+- Include a second hypothesis only if it leads to a distinguishable next-round comparison from the first.
+- `next_step` must describe search/comparison guidance only: what to compare, what to hold constant, and what evidence to collect. Do not prescribe fixed target values, direct parameter edits, or code changes.
+- `task_feedback` must contain only `status` and `dominant_failure_modes`.
+- Use `Failure` when success rate is zero or when the dominant failure mode clearly prevents task completion across episodes.
+- Use `Success` only when there is evidence of task completion and no dominant failure mode materially degrading intended behavior.
+- Include only failure modes directly supported by evidence.
+- Do not include `angular_nonuniformity` without angular-gap or angular-uniformity evidence.
+- Do not include `obstacle_collision` without obstacle-collision evidence.
+- Do not include `radial_nonconvergence` without radius/rmse evidence.
+- Do not use `strong` if key evidence is missing in `unknowns` or if the mechanism relies mainly on aggregate metrics without supporting trace evidence.
+
+Return STRICT JSON only, exactly with this schema:
+{{
+  "observations": [
+    "short evidence-backed fact"
+  ],
+  "diagnosis": {{
+    "phase": "early_transient|mid_phase|late_phase|early_transient_dominant|multi_stage",
+    "supported_diagnosis": ["behavior-level summary backed by evidence"],
+    "not_supported_yet": ["unverified mechanism claim"],
+    "episode_stage_summary": [
+      {{
+        "stage": "early_transient|mid_phase|late_phase",
+        "findings": ["short evidence-backed finding"],
+        "severity": "low|medium|high"
+      }}
+    ]
+  }},
+  "hypotheses": [
+    {{
+      "hypothesis": "testable mechanism explanation",
+      "support_level": "strong|medium|weak",
+      "evidence": ["existing metric_or_trace_key"],
+      "implication": "what this hypothesis implies about current failure/search bias",
+      "next_step": [
+        "search/comparison guidance",
+        "what to hold constant / what evidence to collect"
+      ]
+    }}
+  ],
+  "unknowns": ["missing evidence item"],
+  "task_feedback": {{
+    "status": "Failure|Partial|Success",
+    "dominant_failure_modes": [
+      "persistent_robot_collisions|lack_of_separation_behavior|angular_nonuniformity|radial_nonconvergence|obstacle_collision|other_short_mode"
+    ]
+  }}
+}}
+
+Current metrics (JSON):
+{current_metrics}
+
+Current evaluator artifacts (JSON):
+{current_artifacts}
+
+Current program:
+```python
+{current_program}
+```

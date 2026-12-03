@@ -1,0 +1,139 @@
+# QDCoevolve reference. configuration.py binds the role, measured behavior space and output-local telemetry.
+# 30 generated Pilot slots plus the initial measurement = 31 Pilot samples at most.
+language: python
+diff_based_generation: true
+max_iterations: 100
+checkpoint_interval: 10
+max_solution_length: 60000
+llm:
+  api_base: http://127.0.0.1:8001/v1
+  models:
+  - name: qwen3.6-27b
+    weight: 1.0
+    api_base: http://127.0.0.1:8001/v1
+    api_key: local-vllm
+  max_tokens: 16000
+  timeout: 1800
+  api_key: local-vllm
+  reasoning_effort: null
+  temperature: 0.7
+  retries: 1
+  retry_delay: 10
+  top_p: 0.95
+  extra_body:
+    chat_template_kwargs:
+      enable_thinking: true
+    return_token_ids: true
+    top_k: 20
+    min_p: 0.0
+    presence_penalty: 0.0
+    repetition_penalty: 1.0
+search:
+  type: adaptive_hqd
+  num_context_programs: 5
+  database:
+    num_islands: 3
+    population_size: 40
+    archive_size: 100
+    exploration_ratio: 0.1
+    exploitation_ratio: 0.6
+    elite_selection_ratio: 0.1
+    behavior_descriptor_space: qdevolve_paper_pursuit_escape_v1
+    behavior_descriptor_names:
+    - route_side
+    - turning
+    behavior_descriptor_bins: 3
+    behavior_descriptor_ranges:
+      route_side:
+      - 0.0
+      - 1.0
+      turning:
+      - 0.0
+      - 1.0
+      idle_fraction:
+      - 0.0
+      - 1.0
+      tangential_motion:
+      - 0.0
+      - 1.0
+      formation_width:
+      - 0.0
+      - 1.0
+      role_rotation:
+      - 0.0
+      - 1.0
+    behavior_descriptor_partition: pilot_quantile
+    behavior_descriptor_pilot_size: 31
+    behavior_descriptor_pilot_min_span_fraction: 0.05
+    behavior_descriptor_pilot_parent_mode: initial
+    behavior_descriptor_pilot_targets: []
+    behavior_descriptor_pilot_target_ranges: []
+    behavior_descriptor_pilot_seed_program_paths: []
+    exclude_pilot_from_search_budget: true
+    require_behavior_descriptors: true
+    adaptive_descriptor_candidates:
+    - route_side
+    - turning
+    - idle_fraction
+    - tangential_motion
+    - formation_width
+    - role_rotation
+    adaptive_descriptor_fallback:
+    - route_side
+    - turning
+    adaptive_descriptor_families:
+      route_side: route_side
+      turning: turning
+      idle_fraction: idle_fraction
+      tangential_motion: tangential_motion
+      formation_width: formation_width
+      role_rotation: role_rotation
+    adaptive_descriptor_require_distinct_families: true
+    adaptive_descriptor_pilot_max_size: 31
+    adaptive_descriptor_pilot_batch_size: 12
+    adaptive_descriptor_min_middle_width: 0.08
+    adaptive_descriptor_min_robust_span: 0.15
+    adaptive_descriptor_min_unique_ratio: 0.5
+    adaptive_descriptor_max_dominant_fraction: 0.3
+    adaptive_descriptor_max_noise_to_width: 0.5
+    adaptive_descriptor_max_abs_correlation: 0.8
+    adaptive_descriptor_min_joint_cells: 7
+    adaptive_descriptor_quality_metrics: &id001
+    - win_rate
+    - worst_opponent_win_rate
+    - mean_win_speed
+    adaptive_descriptor_retain_pilot_elites: true
+    adaptive_descriptor_start_refinement_when_covered: true
+    adaptive_pilot_context_size: 2
+    include_global_best_context: true
+    niche_neighbor_context_radius: 1
+    niche_neighbor_sample_size: 1
+    global_best_parent_ratio: 0.15
+    force_global_best_context: false
+    quality_objectives: *id001
+    hqd_exploration_min_iterations: 30
+    hqd_exploration_max_iterations: 50
+    hqd_exploration_target_coverage: 0.8
+    hqd_refinement_top_niches: 4
+    hqd_refinement_focus_ratio: 0.75
+    migration_interval: 10
+    migration_rate: 0.1
+    random_seed: 42
+    adaptive_pilot_style_prompts:
+    - Use persistent left-side routes and explicit obstacle avoidance.
+    - Use persistent right-side routes and explicit obstacle avoidance.
+    - Prefer direct motion and low turning; predict visible opponent motion.
+    - Use tangential approaches around threats instead of direct radial movement.
+    - Alternate short motion bursts and deliberate observation pauses.
+    - Use smooth continuous turns and retain the last visible opponent location.
+    - Switch direction reactively based on nearest visible threat and obstacle rays.
+    - Use time and agent identity to create staggered search or interception routes.
+    - Choose stable waypoints with separate search and contact phases.
+    - Use a compact local response with strong damping near the objective.
+    - Maintain separation from visible teammates while exploring distinct lanes.
+    - Use aggressive interception or goal progress with a separate close-contact evasion
+      rule.
+evaluator:
+  timeout: 600
+  max_retries: 3
+  cascade_evaluation: false

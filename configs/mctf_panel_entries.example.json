@@ -1,0 +1,10 @@
+[
+  {"name": "QDCoevolve", "selected": "../outputs/mctf/QDCoevolve/seed42/selected.json"},
+  {"name": "AdaEvolve", "selected": "../outputs/mctf/AdaEvolve/seed42/selected.json"},
+  {"name": "OpenEvolve", "selected": "../outputs/mctf/OpenEvolve/seed42/selected.json"},
+  {"name": "ShinkaEvolve", "selected": "../outputs/mctf/ShinkaEvolve/seed42/selected.json"},
+  {"name": "IPPO", "selected": "../outputs/mctf/IPPO/seed42/selected.json"},
+  {"name": "MAPPO", "selected": "../outputs/mctf/MAPPO/seed42/selected.json"},
+  {"name": "VDN", "selected": "../outputs/mctf/VDN/seed42/selected.json"},
+  {"name": "QMIX", "selected": "../outputs/mctf/QMIX/seed42/selected.json"}
+]
